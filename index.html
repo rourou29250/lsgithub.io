@@ -531,11 +531,46 @@ $('saveBtn').addEventListener('click',function(){
     c.textAlign='center';c.fillStyle='#9ab4c9';c.font='400 20px sans-serif';c.fillText('趣味心理测试 · 结果仅供参考',375,y+10);
 
     var out=document.createElement('canvas');out.width=750;out.height=Math.min(CH,Math.ceil(y+60));
-    out.getContext('2d').drawImage(cv,0,0,0,0,750,out.height);
-    var url=out.toDataURL('image/png');
-    var a=document.createElement('a');a.href=url;a.download='最像我的历史人物_'+f.name+'.png';
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-    toast('结果长图已保存');
+    out.getContext('2d').drawImage(cv,0,0,750,out.height,0,0,750,out.height);
+    var fileName='最像我的历史人物_'+f.name+'.png';
+    // 优先用 toBlob + download；移动端若 download 不生效，则展示图片供长按保存
+    function showForLongPress(url){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(12,28,44,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px';
+      var tip=document.createElement('div');
+      tip.style.cssText='color:#fff;font-size:14px;text-align:center;line-height:1.6;margin-bottom:12px';
+      tip.innerHTML='请<b>长按下方图片</b>，选择「保存到相册」<br><span style="color:#9fc4e4">若已自动下载，可关闭此页</span>';
+      var img=document.createElement('img');
+      img.src=url;img.style.cssText='max-width:100%;max-height:74vh;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+      var close=document.createElement('div');
+      close.textContent='关闭';close.style.cssText='margin-top:14px;color:#cfe6ff;font-size:15px;padding:8px 22px;border:1px solid #6bb6ef;border-radius:20px';
+      close.onclick=function(){document.body.removeChild(ov)};
+      ov.appendChild(tip);ov.appendChild(img);ov.appendChild(close);
+      ov.onclick=function(e){if(e.target===ov)document.body.removeChild(ov)};
+      document.body.appendChild(ov);
+    }
+    function download(url){
+      var a=document.createElement('a');a.href=url;a.download=fileName;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+    }
+    if(out.toBlob){
+      out.toBlob(function(blob){
+        if(!blob){toast('保存失败：无法生成图片');return}
+        var url=URL.createObjectURL(blob);
+        download(url);
+        // 移动端 Safari/微信等常忽略 download，弹出图片供长按保存
+        if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){
+          showForLongPress(url);
+        }else{
+          toast('结果长图已保存');
+        }
+      },'image/png');
+    }else{
+      var url=out.toDataURL('image/png');
+      download(url);
+      if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))showForLongPress(url);
+      else toast('结果长图已保存');
+    }
   }catch(e){toast('保存失败：'+e.message)}
 });
 $('againBtn').addEventListener('click',function(){show('gender')});
