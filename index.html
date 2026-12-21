@@ -488,9 +488,11 @@ $('saveBtn').addEventListener('click',function(){
   if(!lastResult)return;
   try{
     var r=lastResult,f=r.fig;
+    var SCALE=2;   // 高清倍率：物理像素翻倍，手机上查看不再模糊
     var CH=4800;
-    var cv=document.createElement('canvas');cv.width=750;cv.height=CH;
+    var cv=document.createElement('canvas');cv.width=750*SCALE;cv.height=CH*SCALE;
     var c=cv.getContext('2d');
+    c.scale(SCALE,SCALE);   // 后续绘制仍用 750 宽逻辑坐标，自动放大到 2 倍
     var g=c.createLinearGradient(0,0,750,CH);g.addColorStop(0,'#eae1fa');g.addColorStop(1,'#f7f2ff');
     c.fillStyle=g;c.fillRect(0,0,750,CH);
     c.fillStyle='rgba(185,162,234,.12)';c.beginPath();c.arc(710,90,180,0,7);c.fill();
@@ -617,8 +619,9 @@ $('saveBtn').addEventListener('click',function(){
 
     c.textAlign='center';c.fillStyle='#a99ac4';c.font='400 20px sans-serif';c.fillText('趣味心理测试 · 结果仅供参考',375,y+10);
 
-    var out=document.createElement('canvas');out.width=750;out.height=Math.min(CH,Math.ceil(y+60));
-    out.getContext('2d').drawImage(cv,0,0,750,out.height,0,0,750,out.height);
+    var logicH=Math.min(CH,Math.ceil(y+60));
+    var out=document.createElement('canvas');out.width=750*SCALE;out.height=logicH*SCALE;
+    out.getContext('2d').drawImage(cv,0,0,out.width,out.height,0,0,out.width,out.height);
     var fileName='最像我的历史人物_'+f.name+'.png';
     function showForLongPress(url){
       var ov=document.createElement('div');
