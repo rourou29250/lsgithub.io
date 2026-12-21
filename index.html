@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#eaf5ff">
+<title>最像你的历史人物</title>
+<style>
+:root{
+  --bg:#eaf5ff;--bg2:#f7fbff;--card:#ffffff;
+  --line:#d7eaff;--blue:#3f97e0;--blue2:#6bb6ef;--deep:#2b6fa8;
+  --ink:#1e3a54;--muted:#708da6;--soft:#e8f4ff;
+  --shadow:0 10px 30px rgba(63,151,224,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#dceeff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);position:relative;overflow:hidden}
+.app:before,.app:after{content:"";position:absolute;border-radius:50%;background:rgba(107,182,239,.14);pointer-events:none}
+.app:before{width:260px;height:260px;top:-90px;right:-90px}
+.app:after{width:200px;height:200px;bottom:-80px;left:-70px}
+.screen{display:none;padding:36px 24px 48px;position:relative;z-index:1;animation:fade .35s ease both;min-height:100vh}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:26px;line-height:1.4;margin:18px 0 8px;text-align:center;letter-spacing:.5px}
+.sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 28px;line-height:1.6}
+.lock{width:74px;height:74px;margin:26px auto 4px;background:var(--card);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+.pwd-wrap{margin:0 auto 14px;max-width:260px}
+#pwd{width:100%;height:58px;text-align:center;font-size:30px;letter-spacing:14px;border:2px solid var(--line);background:var(--card);border-radius:16px;outline:none;color:var(--ink);transition:.2s}
+#pwd:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(107,182,239,.18)}
+.primary{width:100%;height:54px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;font-size:17px;font-weight:600;letter-spacing:1px;box-shadow:0 8px 20px rgba(63,151,224,.28);cursor:pointer;transition:.15s}
+.primary:active{transform:scale(.98)}
+.ghost{width:100%;height:50px;margin-top:12px;border:1.5px solid var(--line);background:transparent;border-radius:16px;color:var(--blue);font-size:15px;cursor:pointer}
+.err{height:22px;text-align:center;color:#e06060;font-size:13px;margin:10px 0 0}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.g-list{display:flex;flex-direction:column;gap:12px;margin-bottom:26px}
+.g-card{background:var(--card);border:2px solid transparent;border-radius:18px;padding:18px 18px;box-shadow:var(--shadow);cursor:pointer;transition:.18s;display:flex;align-items:center;gap:14px}
+.g-card.sel{border-color:var(--blue);background:var(--soft)}
+.g-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:22px}
+.g-card.sel .g-icon{background:#fff}
+.g-t{font-size:16px;font-weight:600}
+.g-d{font-size:12px;color:var(--muted);margin-top:3px}
+.g-check{margin-left:auto;color:var(--blue);font-size:20px;opacity:0}
+.g-card.sel .g-check{opacity:1}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.back{border:none;background:none;color:var(--blue);font-size:14px;padding:6px 0;cursor:pointer}
+.back:disabled{color:#b8cfe2;cursor:default}
+#progressText{font-size:13px;color:var(--muted)}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:24px}
+#progressBar{height:100%;width:4%;background:linear-gradient(90deg,var(--blue2),var(--blue));border-radius:99px;transition:width .3s}
+.q-card{background:var(--card);border-radius:20px;padding:24px 20px;box-shadow:var(--shadow);min-height:330px}
+.q-num{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:2px;margin-bottom:10px}
+.q-text{font-size:18px;line-height:1.6;font-weight:600;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:14px 14px;border-radius:14px;background:var(--bg2);border:1.5px solid var(--line);font-size:15px;line-height:1.5;cursor:pointer;transition:.15s}
+.opt:active{transform:scale(.99)}
+.opt.sel{background:var(--soft);border-color:var(--blue2)}
+.opt .k{width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--blue);font-weight:700;margin-top:1px}
+.opt.sel .k{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hint{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+.res-card{background:var(--card);border-radius:22px;padding:26px 20px;box-shadow:var(--shadow);text-align:center;margin-bottom:20px}
+.res-label{font-size:13px;color:var(--muted);letter-spacing:1px}
+.avatar{width:104px;height:104px;margin:16px auto 12px;border-radius:50%;background:linear-gradient(145deg,#8fd0ff,#3f97e0);color:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;box-shadow:0 10px 24px rgba(63,151,224,.35)}
+.res-name{font-size:28px;font-weight:700;margin:0}
+.res-meta{font-size:13px;color:var(--muted);margin:6px 0 18px}
+.pct{font-size:13px;color:var(--muted)}
+.pct b{display:block;font-size:54px;color:var(--blue);line-height:1.15;font-weight:800}
+.res-desc{text-align:left;font-size:14px;line-height:1.85;color:#3a5670;background:var(--bg2);border-radius:14px;padding:14px 16px;margin:16px 0}
+.res-quote{text-align:left;font-size:13px;color:var(--deep);font-style:italic;border-left:3px solid var(--blue2);padding-left:12px;margin:0 0 18px;line-height:1.6}
+.traits{text-align:left;margin-bottom:14px}
+.traits h3{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:600}
+.tr{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.tr span{width:34px;font-size:12px;color:var(--ink)}
+.tr .bar{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.tr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue2),var(--blue));border-radius:99px}
+.also{font-size:12px;color:var(--muted);margin-top:4px}
+.res-sec{text-align:left;margin-bottom:22px}
+.res-sec h3{font-size:15px;margin:0 0 10px;font-weight:700;color:var(--deep);display:flex;align-items:center;gap:8px}
+.res-sec h3:before{content:"";width:4px;height:15px;border-radius:2px;background:var(--blue2)}
+.res-box{background:var(--card);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow);font-size:14px;line-height:1.85;color:#3a5670}
+.res-box p{margin:0}
+.res-box.bio{background:linear-gradient(135deg,#f2f9ff,#e8f4ff)}
+.res-box.self{position:relative;font-style:italic;color:#2b5b85}
+.res-box.self:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--blue2)}
+.radar-wrap{background:var(--card);border-radius:18px;padding:12px 10px 14px;box-shadow:var(--shadow);text-align:center}
+.radar-wrap svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.legend{display:flex;justify-content:center;gap:18px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.dim-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}
+.dim{font-size:12px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.dim b{color:var(--blue);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--blue2);flex:0 0 8px}
+.dot.me{background:#f2a65a}
+.common-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.common-tag{background:var(--soft);border:1px solid var(--line);color:var(--deep);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600}
+.risk-box{background:#fff8f2;border:1px solid #ffe0c4;border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)}
+.risk-box .risk-t{font-size:14px;font-weight:700;color:#b46a2a;margin-bottom:8px}
+.risk-box p{font-size:14px;line-height:1.85;color:#7a5b40;margin:0 0 8px}
+.risk-box p:last-child{margin-bottom:0}
+.shine-box{background:linear-gradient(135deg,#fffaf0,#fff4dc);border:1px solid #ffe6b8;border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)}
+.shine-row{margin-bottom:14px}
+.shine-row:last-child{margin-bottom:0}
+.shine-row .st{font-size:14px;font-weight:700;color:#a9762b;margin-bottom:4px}
+.shine-row p{font-size:14px;line-height:1.85;color:#6d5636;margin:0}
+.star-tags{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px}
+.star-tags span{background:#ffe9bd;color:#9a6b25;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(30,58,84,.9);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <section id="gate" class="screen active">
+    <div class="lock"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#3f97e0" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="#3f97e0" stroke="none"/></svg></div>
+    <h1>访问验证</h1>
+    <p class="sub">请输入 4 位数字密码<br>验证通过后开启测试</p>
+    <div class="pwd-wrap"><input id="pwd" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></div>
+    <button id="unlockBtn" class="primary">进入测试</button>
+    <p id="err" class="err"></p>
+  </section>
+
+  <section id="gender" class="screen">
+    <h1>选择人物范围</h1>
+    <p class="sub">这将决定最后匹配的人物池<br>选一个你更感兴趣的方向</p>
+    <div class="g-list" id="gList">
+      <div class="g-card" data-mode="f"><div class="g-icon">🌸</div><div><div class="g-t">女性人物优先</div><div class="g-d">仅从女性历史人物中匹配</div></div><div class="g-check">✓</div></div>
+      <div class="g-card" data-mode="m"><div class="g-icon">⚔️</div><div><div class="g-t">男性人物优先</div><div class="g-d">仅从男性历史人物中匹配</div></div><div class="g-check">✓</div></div>
+      <div class="g-card sel" data-mode="all"><div class="g-icon">🌐</div><div><div class="g-t">不限性别完整库</div><div class="g-d">全部人物一起匹配（推荐）</div></div><div class="g-check">✓</div></div>
+    </div>
+    <button id="startBtn" class="primary">开始测试 · 25 题</button>
+  </section>
+
+  <section id="quiz" class="screen">
+    <div class="quiz-head"><button id="backBtn" class="back" disabled>‹ 上一题</button><span id="progressText">第 1 题 / 共 25 题</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="q-card" id="qCard"></div>
+    <div class="hint">凭第一直觉选择，无需思考太久</div>
+  </section>
+
+  <section id="result" class="screen">
+    <div id="resultCard"></div>
+    <button id="saveBtn" class="primary">保存结果图片</button>
+    <button id="againBtn" class="ghost">再测一次</button>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var TRAITS=['dec','wis','rom','opt','per','ind','gen','amb'];
+var TLABEL={dec:'决断',wis:'智慧',rom:'浪漫',opt:'豁达',per:'坚韧',ind:'独立',gen:'温和',amb:'进取'};
+var Q=[
+ {q:'周五下班前，领导突然丢来一个紧急项目，你的第一反应是？',o:[['立刻拆解任务，当晚就先给出雏形',{dec:2,per:1}],['先问清目标和截止，再决定怎么做',{wis:2,dec:1}],['嘴上答应，回家先睡一觉再说',{opt:2,ind:1}],['评估一下是不是该由更合适的人接手',{ind:2,wis:1}]]},
+ {q:'朋友聚餐选餐厅，大家七嘴八舌定不下来，你会？',o:[['直接拍板：就去那家，走！',{dec:2,amb:1}],['列个简单评分，按口味和距离快速筛',{wis:2,dec:1}],['说我都行，你们开心就好',{gen:2,opt:1}],['提一个大家都没试过的新鲜地方',{rom:2,ind:1}]]},
+ {q:'你精心准备的方案被同事抢先汇报了，你会？',o:[['当场不卑不亢地补上自己的名字和细节',{dec:2,amb:1}],['记在心里，下次用实力证明',{per:2,wis:1}],['一笑而过，反正合作更重要',{gen:2,opt:1}],['私下找他聊聊，搞清楚状况',{wis:2,gen:1}]]},
+ {q:'深夜刷到一条让你很有感触的视频，你会？',o:[['立刻点赞收藏，还想转发给朋友',{rom:2,opt:1}],['顺着账号把相关内容看个遍',{wis:2,ind:1}],['默默看完，把感受留给自己',{ind:2,gen:1}],['第二天跟朋友聊起，越聊越有意思',{gen:2,rom:1}]]},
+ {q:'计划好的旅行因为暴雨取消了，你的反应是？',o:[['马上改签或换目的地，行程不能乱',{dec:2,per:1}],['重新规划，把室内项目排满',{wis:2,opt:1}],['既然天意如此，就在家好好休息',{opt:2,gen:1}],['借机换个没去过的城市，更刺激',{rom:2,amb:1}]]},
+ {q:'面对一个你很感兴趣但完全没做过的新领域，你会？',o:[['先花一周猛补资料，摸清全貌',{wis:2,per:1}],['直接动手试，边做边学',{dec:2,amb:1}],['先小试一下，感兴趣再深入',{ind:2,opt:1}],['想象自己成为高手的那一刻，充满动力',{rom:2,amb:1}]]},
+ {q:'团队里有人闹矛盾，已经影响到你，你会？',o:[['主动出面调解，把话说开',{dec:2,gen:1}],['找双方分别聊，弄清症结',{wis:2,gen:1}],['不掺和，管好自己那部分就好',{ind:2,per:1}],['用幽默化解尴尬，让气氛松下来',{opt:2,rom:1}]]},
+ {q:'你发现自己总是存不下钱，第一反应是？',o:[['立刻记账，设定每月硬性储蓄',{dec:2,per:1}],['研究理财，做一份资产配置表',{wis:2,amb:1}],['算了，钱够花就行，别太算计',{opt:2,gen:1}],['换个思路：怎么让收入涨起来',{amb:2,wis:1}]]},
+ {q:'朋友聚会玩真心话，轮到你最不想回答的问题，你会？',o:[['坦然回答，没什么不能说的',{dec:2,opt:1}],['巧妙绕开，把话题抛给别人',{wis:2,ind:1}],['笑着糊弄过去，气氛最重要',{opt:2,gen:1}],['认真想想，借机说说真实想法',{rom:2,ind:1}]]},
+ {q:'你更向往哪种工作方式？',o:[['目标清晰，我自己安排节奏',{ind:2,dec:1}],['有高手过招，能不断学到东西',{wis:2,amb:1}],['氛围轻松，同事像家人一样',{gen:2,opt:1}],['能创造点不一样的东西，有意思',{rom:2,ind:1}]]},
+ {q:'一个重要决定反复纠结，最后你通常怎么定？',o:[['列出利弊，选理性上更对的那个',{wis:2,dec:1}],['听从内心第一感觉',{rom:2,ind:1}],['问问信任的人，综合意见再定',{gen:2,wis:1}],['定个期限，到点必须拍板',{dec:2,per:1}]]},
+ {q:'你在社交场合通常是？',o:[['主动破冰，带节奏的那个人',{amb:2,dec:1}],['先观察环境，聊得投机才开口',{wis:2,ind:1}],['倾听为主，让大家都舒服',{gen:2,opt:1}],['脑洞大开，讲段子活跃气氛',{rom:2,opt:1}]]},
+ {q:'遇到明显不公平的对待，你倾向于？',o:[['当场据理力争，讨个说法',{dec:2,amb:1}],['收集证据，走正规途径解决',{wis:2,per:1}],['算了，不值得为这个生气',{opt:2,gen:1}],['记住，将来用结果说话',{per:2,amb:1}]]},
+ {q:'周末突然多出一整天空闲，你会？',o:[['排满计划：健身、读书、见朋友',{dec:2,per:1}],['随便走走，随性而为',{ind:2,opt:1}],['叫上朋友热热闹闹聚一下',{rom:2,gen:1}],['做点一直想做却没空做的事',{amb:2,ind:1}]]},
+ {q:'你对"稳定"的看法更接近？',o:[['稳定是基础，在此基础上求变',{dec:2,wis:1}],['稳定意味着停滞，我更爱挑战',{amb:2,ind:1}],['有个安稳环境，我才安心创造',{gen:2,opt:1}],['稳定不稳定无所谓，跟着感觉走',{rom:2,opt:1}]]},
+ {q:'你的房间或工位状态通常是？',o:[['井井有条，东西各归其位',{dec:2,wis:1}],['有点乱，但我知道东西在哪',{ind:2,opt:1}],['堆满有纪念意义的小物件',{rom:2,gen:1}],['随用随收，不刻意整理',{opt:2,ind:1}]]},
+ {q:'得知一个好消息，你第一反应是？',o:[['立刻分享给身边所有人',{rom:2,gen:1}],['先确认消息可靠再高兴',{wis:2,dec:1}],['暗自开心，低调处理',{ind:2,per:1}],['想想能不能趁热打铁做点什么',{amb:2,wis:1}]]},
+ {q:'你更信任哪一类人？',o:[['说到做到、办事靠谱的人',{per:2,dec:1}],['脑子清楚、看问题透彻的人',{wis:2,ind:1}],['温和善良、让人安心的人',{gen:2,opt:1}],['有想法、有冲劲的人',{amb:2,rom:1}]]},
+ {q:'如果可以给过去的自己一句话，你会说？',o:[['别犹豫，早点行动',{dec:2,amb:1}],['多想想，别走弯路',{wis:2,per:1}],['对自己好一点，别太紧绷',{opt:2,gen:1}],['坚持住，你想要的会来',{per:2,rom:1}]]},
+ {q:'面对一个看似不可能完成的任务，你会？',o:[['拆成小步，一步步啃下来',{per:2,dec:1}],['先研究有没有更快的方法',{wis:2,amb:1}],['相信船到桥头自然直',{opt:2,gen:1}],['把它当成一次有趣的挑战',{rom:2,ind:1}]]},
+ {q:'你在朋友圈的形象更像是？',o:[['干货分享者，经常有观点',{wis:2,amb:1}],['生活记录者，阳光积极',{opt:2,rom:1}],['隐形人，偶尔冒泡',{ind:2,gen:1}],['热心回应者，谁都点赞评论',{gen:2,opt:1}]]},
+ {q:'一段关系让你越来越累，你会？',o:[['直接摊牌，好聚好散',{dec:2,per:1}],['分析原因，尝试修复',{wis:2,gen:1}],['慢慢淡出，不撕破脸',{gen:2,ind:1}],['转移注意力，先过好自己',{ind:2,opt:1}]]},
+ {q:'做一个重要决定时，你更看重？',o:[['效率——能不能快速见效',{dec:2,amb:1}],['正确——长远看是否划算',{wis:2,per:1}],['感受——自己开心最重要',{rom:2,opt:1}],['关系——别伤害到别人',{gen:2,opt:1}]]},
+ {q:'突然被推上台发言，你会？',o:[['整理思路，直接讲重点',{dec:2,wis:1}],['先打个腹稿，确保逻辑完整',{wis:2,per:1}],['放轻松，聊到哪算哪',{opt:2,rom:1}],['借机表达一直想说的观点',{amb:2,rom:1}]]},
+ {q:'如果人生可以重来，你最想？',o:[['更早做决定，少些纠结',{dec:2,per:1}],['多读点书，多看些世界',{wis:2,rom:1}],['少些顾虑，活得更痛快',{ind:2,opt:1}],['勇敢一次，追那个不敢追的梦',{amb:2,rom:1}]]}
+];
+var FIG=[
+ {name:'秦始皇',era:'秦',tag:'始皇帝',gender:'m',s:{dec:10,wis:9,rom:2,opt:3,per:10,ind:10,gen:2,amb:10},desc:'你有秦始皇式的绝对决断：认准的事就全力推进，不回头，也不解释。你相信秩序来自统一的标准，而不是各说各话。',quote:'车同轨，书同文。',bio:'嬴政，秦庄襄王之子，十三岁即位，三十九岁统一六国，自称"始皇帝"。他废分封、设郡县、统一度量衡与文字，修筑长城与驰道，奠定了此后两千年中国的基本格局。',self:'我不接受"自古以来"这四个字，因为我要的就是重新定规矩。别人怎么说不重要，重要的是令行禁止、天下一统。孤独吗？坐在这个位置，本来就没有同伴。'},
+ {name:'刘邦',era:'西汉',tag:'开国帝王',gender:'m',s:{dec:8,wis:7,rom:4,opt:7,per:7,ind:7,gen:9,amb:8},desc:'你有刘邦式的务实与包容，能容人、能用人，也懂得在关键时刻果断出手。你相信"在一起"比"一个人"走得更远。',quote:'大风起兮云飞扬。',bio:'字季，沛县人，西汉开国皇帝。出身平民，起兵反秦，历经楚汉之争最终击败项羽。他知人善任，能让张良、萧何、韩信各尽其才，开创四百年汉家天下。',self:'我没什么特别的天赋，硬要说的话，就是能让比我厉害的人愿意跟着我。我不怕暴露短板，因为我知道，把合适的人放在合适的位置，比什么都强。'},
+ {name:'汉武帝',era:'西汉',tag:'汉武大帝',gender:'m',s:{dec:10,wis:9,rom:6,opt:4,per:9,ind:9,gen:3,amb:10},desc:'你有汉武帝式的雄才大略，敢把格局铺到极致。你不满足于守住现状，总想再往外走一步——哪怕代价不小。',quote:'犯我强汉者，虽远必诛。',bio:'刘彻，西汉第七位皇帝，在位五十四年。他推行推恩令削弱诸侯，独尊儒术确立正统，派卫青、霍去病北击匈奴，开辟丝绸之路，把汉朝推向极盛。',self:'我要的不是守住父辈留下的账本，是让这个帝国配得上"汉"这个字。代价我认，骂名我也认，但方向不能改。'},
+ {name:'曹操',era:'东汉末 · 魏',tag:'魏武帝',gender:'m',s:{dec:10,wis:9,rom:5,opt:6,per:8,ind:8,gen:3,amb:10},desc:'你有曹操式的魄力与进取，敢做决定也敢承担结果。你看得清机会，也扛得住压力，是天生的破局者。',quote:'对酒当歌，人生几何！',bio:'字孟德，东汉末年的政治家与军事家。他统一北方、挟天子以令诸侯，唯才是举，打破门第之见。既是乱世中的枭雄，也是写下"对酒当歌"的诗人，千百年来评价纷纭。',self:'我不喜欢等别人给我答案。机会摆在眼前，先拿下再说，代价我来承担。别人怎么说我不在乎，我只问自己：这一步，够不够果断？'},
+ {name:'刘备',era:'三国 · 蜀汉',tag:'蜀汉昭烈帝',gender:'m',s:{dec:6,wis:8,rom:5,opt:6,per:9,ind:6,gen:10,amb:8},desc:'你有刘备式的凝聚力：未必最聪明，却总能让人才愿意跟着你。你相信人心比计策更长久。',quote:'勿以恶小而为之，勿以善小而不为。',bio:'刘备，字玄德，涿郡人，蜀汉开国皇帝。他半生颠沛，先后依附多方势力，却始终以仁厚得人心。三顾茅庐请出诸葛亮，最终在成都称帝，建立蜀汉。',self:'我起兵时什么都没有，有的只是几个愿意跟着我的人。我不聪明，但我知道：只要不丢掉人心，就还有翻盘的机会。'},
+ {name:'司马懿',era:'三国 · 魏',tag:'晋宣帝',gender:'m',s:{dec:6,wis:10,rom:3,opt:4,per:10,ind:6,gen:5,amb:7},desc:'你有司马懿般的耐心与谋略，不急着争一时长短，更擅长在沉默中积蓄力量。你相信笑到最后的人，才是赢家。',quote:'沉默不是退缩，而是在等一个更好的时机。',bio:'字仲达，三国时期曹魏权臣。他长期低调隐忍，多次抵御蜀军北伐，最终发动高平陵之变掌控大权，被追尊为晋宣帝，为后来的西晋统一奠定了基础。',self:'我不急着亮出底牌。时间站在有耐心的人这边，先活下来、先看清局势，再谈胜负。别人以为我在退让，其实我只是在等一个更好的时机。'},
+ {name:'唐太宗',era:'唐',tag:'唐太宗',gender:'m',s:{dec:10,wis:10,rom:6,opt:7,per:8,ind:8,gen:7,amb:10},desc:'你有唐太宗式的格局与手腕：既能打天下，也能治天下。你听得进不同意见，也敢在关键时刻自己拍板。',quote:'水能载舟，亦能覆舟。',bio:'李世民，唐高祖次子，通过玄武门之变登上皇位，年号贞观。他任用贤能、虚心纳谏，平定东突厥，被各族尊为"天可汗"，开创了中国历史上最著名的治世之一。',self:'我知道打天下靠武力，治天下得靠听得进话。魏征常常顶撞我，但我需要这样一个人——他让我少犯一半的错。'},
+ {name:'宋太祖',era:'北宋',tag:'宋太祖',gender:'m',s:{dec:9,wis:9,rom:4,opt:7,per:8,ind:8,gen:8,amb:9},desc:'你有赵匡胤式的稳：不冒进，却能把每一步都踩实。你擅长用制度解决问题，而不是靠意气。',quote:'杯酒释兵权。',bio:'赵匡胤，后周将领，陈桥兵变中被拥立为帝，建立宋朝。他通过"杯酒释兵权"和平解除大将兵权，重文轻武，结束了唐末以来藩镇割据的混乱局面。',self:'我不喜欢流血，能用一杯酒解决的事，就不必动刀。权力这东西，握得太紧反而容易碎——不如让它待在该待的地方。'},
+ {name:'成吉思汗',era:'蒙古帝国',tag:'成吉思汗',gender:'m',s:{dec:10,wis:9,rom:6,opt:5,per:10,ind:10,gen:4,amb:10},desc:'你有成吉思汗式的开拓力：从无到有，靠的不是出身，而是把所有力量拧成一股。你敢走别人没走过的路。',quote:'散着的羊群只会被狼吃掉。',bio:'铁木真，蒙古乞颜部人，历经早年磨难，逐步统一蒙古各部，1206年被尊为"成吉思汗"。他建立起横跨欧亚的庞大帝国，打通商路，是世界历史上最具影响力的征服者之一。',self:'我从小什么都没有，连命都是捡回来的。后来我明白：散着的羊群只会被狼吃，拧成一股，才能走出草原。'},
+ {name:'明太祖',era:'明',tag:'明太祖',gender:'m',s:{dec:10,wis:9,rom:3,opt:4,per:10,ind:9,gen:4,amb:10},desc:'你有朱元璋式的狠劲与务实：从最底层一路杀出来，不信天赋，只信熬得住。你对规则有近乎偏执的坚持。',quote:'朕本淮右布衣。',bio:'朱元璋，安徽凤阳人，出身贫寒，曾为僧、为丐。他加入红巾军，逐步壮大势力，1368年称帝建立明朝，定都南京。他废丞相、设锦衣卫，是一个极具争议的开国帝王。',self:'我从泥里爬出来，知道饿是什么滋味。所以我给百姓减负、给官员立规矩。有人怕我，但没人敢说我忘了自己从哪里来。'},
+ {name:'明成祖',era:'明',tag:'明成祖',gender:'m',s:{dec:10,wis:9,rom:5,opt:4,per:10,ind:10,gen:4,amb:10},desc:'你有朱棣式的强势：目标一旦定下，就亲自带兵去做。你相信实力能证明一切。',quote:'天子守国门，君王死社稷。',bio:'朱棣，明太祖第四子，封燕王。他发动"靖难之役"夺取皇位，年号永乐。在位期间迁都北京、派遣郑和下西洋、编纂《永乐大典》，把明朝推向鼎盛。',self:'他们说我得位不正，那我就做出一番他们做不到的成绩。迁都、下西洋、修大典——我要让所有人闭嘴。'},
+ {name:'康熙',era:'清',tag:'康熙帝',gender:'m',s:{dec:9,wis:9,rom:4,opt:6,per:8,ind:7,gen:7,amb:9},desc:'你有康熙式的格局与决断，既看得远，也坐得住。你擅长在复杂局面里找到主线，一步步把事情做成。',quote:'志之所趋，无远弗届。',bio:'爱新觉罗·玄烨，清朝第四位皇帝，八岁登基。他擒鳌拜、平三藩、收台湾、击退沙俄，在位六十一年，奠定了现代中国疆域的基础。',self:'我很早就学会了一件事：着急解决不了问题。先把局面看清楚，再一点点把主动权拿回来。坐得住，才走得远。'},
+ {name:'雍正',era:'清',tag:'雍正帝',gender:'m',s:{dec:9,wis:10,rom:3,opt:4,per:10,ind:8,gen:4,amb:9},desc:'你有雍正式的极致理性与勤勉：不信运气，只信日复一日的较真。你把"该做的事"看得比"想做的事"更重。',quote:'朕就是这样汉子。',bio:'胤禛，清朝第五位皇帝，年号雍正。他在位十三年，整顿吏治、推行摊丁入亩、设军机处，几乎全年无休地处理政务，是清代最勤政也最被误解的皇帝之一。',self:'我不求所有人喜欢我。把制度捋顺、把亏空填上、把该办的事办了——这比留下好名声重要得多。'},
+ {name:'诸葛亮',era:'三国 · 蜀汉',tag:'谋略家',gender:'m',s:{dec:7,wis:10,rom:4,opt:5,per:9,ind:6,gen:7,amb:6},desc:'你和诸葛亮一样，习惯先把全局想清楚再出手。理性、可靠、愿意为长远目标默默蓄力，是团队里让人安心的那位"军师"。',quote:'非淡泊无以明志，非宁静无以致远。',bio:'字孔明，号卧龙。隐居隆中，受三顾茅庐之邀出山，辅佐刘备父子治理蜀汉。他以《隆中对》规划天下格局，五次北伐，事必躬亲，是后世眼中"智慧"与"忠诚"的化身。',self:'如果把我比作一件器物，我愿做一把校准过的尺。我不急于证明什么，只希望交给我的事，都能被安排得妥妥当当。你若是也常替别人操心，请记得留一点精力给自己。'},
+ {name:'李白',era:'唐',tag:'诗仙',gender:'m',s:{dec:5,wis:7,rom:10,opt:8,per:5,ind:10,gen:6,amb:4},desc:'你身上有李白的洒脱与浪漫，讨厌被束缚，喜欢按自己的节奏活。灵感和自由，是你最大的燃料。',quote:'天生我材必有用，千金散尽还复来。',bio:'字太白，号青莲居士，唐代最负盛名的浪漫主义诗人。一生漫游山河，曾供奉翰林，却始终不愿被权贵束缚。他的诗纵横飘逸，被贺知章称为"谪仙人"。',self:'我不太擅长循规蹈矩，但我擅长把普通日子过成诗。给我一片山水、一壶酒，我就能把烦恼丢到脑后。自由不是任性，是我保护灵感的方式。'},
+ {name:'苏轼',era:'北宋',tag:'文豪',gender:'m',s:{dec:5,wis:8,rom:8,opt:10,per:7,ind:7,gen:8,amb:4},desc:'你像苏轼一样，无论顺境逆境都能把日子过得有滋有味。豁达、幽默、有才华，走到哪儿都能点亮气氛。',quote:'竹杖芒鞋轻胜马，谁怕？一蓑烟雨任平生。',bio:'字子瞻，号东坡居士，北宋文坛领袖。诗、词、书、画皆精，却屡遭贬谪。被贬黄州时写下前后《赤壁赋》，把人生的失意酿成千古文章。',self:'我这辈子没少碰壁，但我学会了一件事：雨里走路，也能走得很有节奏。困难来了，先接受它，再想办法把它变成段子——这大概就是我的生存智慧。'},
+ {name:'岳飞',era:'南宋',tag:'民族英雄',gender:'m',s:{dec:7,wis:6,rom:5,opt:5,per:10,ind:6,gen:8,amb:6},desc:'你像岳飞一样，认定的事就会坚持到底，责任感强，原则感也强。也许不圆滑，但那份赤诚让人敬重。',quote:'精忠报国，矢志不渝。',bio:'字鹏举，南宋抗金名将。他率领岳家军屡建战功，纪律严明、"冻死不拆屋，饿死不掳掠"。一生以收复失地为志，其忠勇精神成为中华民族的集体记忆。',self:'我认准的事，就不会半途而废。哪怕全世界都劝我算了，我也会把这件该做的事做完。别人说我太倔，我倒觉得，人总得有点不肯让步的东西。'},
+ {name:'项羽',era:'秦末',tag:'西楚霸王',gender:'m',s:{dec:9,wis:4,rom:6,opt:4,per:8,ind:9,gen:3,amb:9},desc:'你像项羽一样，热血、直接、有傲骨。认准的事就全力以赴，不喜欢拐弯抹角，是那种"要么不做，要么做到极致"的人。',quote:'力拔山兮气盖世。',bio:'名籍，字子羽，秦末起义军领袖。巨鹿之战以少胜多，一举摧毁秦军主力，自称西楚霸王。他勇武豪迈、重义气，却因刚愎自用，最终兵败垓下。',self:'我信奉一件事：要么不做，要做就做到极致。我讨厌算计，喜欢正面迎上去。也许我不够圆滑，但至少，我从没背叛过自己的直觉。'},
+ {name:'武则天',era:'唐 · 周',tag:'女皇',gender:'f',s:{dec:10,wis:9,rom:5,opt:5,per:9,ind:9,gen:3,amb:10},desc:'你有武则天般的魄力与掌控力，敢于打破既定规则，也扛得住非议。目标清晰，手段果断，是真正的破局者。',quote:'敢为天下先。',bio:'中国历史上唯一一位正统女皇帝。她从才人一步步走到权力顶峰，创立武周，重视科举、提拔寒门人才。她在男权社会中开出一条属于自己的路，毁誉交加却无可否认。',self:'别人说我不该站在这里，我偏要站给他们看。规则如果是别人定的，那我就自己写一条。我要的从来不是掌声，而是真正把事情做成。'},
+ {name:'吕后',era:'西汉',tag:'汉高后',gender:'f',s:{dec:10,wis:10,rom:2,opt:3,per:10,ind:8,gen:3,amb:10},desc:'你有吕后式的铁腕：柔软的时候能忍，该出手时绝不迟疑。你深知权力的真空，迟早会被别人填满。',quote:'为天下者，不顾小节。',bio:'吕雉，汉高祖刘邦之妻，中国历史上第一位临朝称制的女性。刘邦死后，她掌握朝政十六年，稳定汉初政局，推行休养生息，为后来的文景之治打下基础。史书对她的评价复杂而严厉。',self:'他们只记得我的狠，却忘了那些年若没人镇住场面，天下早就乱了。我可以忍，但底线不能碰。'},
+ {name:'孝庄太后',era:'清',tag:'政治家',gender:'f',s:{dec:8,wis:9,rom:4,opt:6,per:9,ind:7,gen:7,amb:8},desc:'你有孝庄式的政治智慧与隐忍，懂得在风云变幻中稳住局面。你不争一时之名，却总能把大事办成。',quote:'以柔克刚，以静制动。',bio:'博尔济吉特氏，清太宗皇太极的妃子，顺治帝的生母、康熙帝的祖母。她历经三朝，在数次权力更迭中稳住大局，辅佐两位幼帝即位，是清初最重要的政治人物之一。',self:'我从不急着站到台前。真正要紧的事，往往发生在没人注意的地方。我能忍，也能等，只要最后的结果是好的，名字写在谁那里并不重要。'},
+ {name:'慈禧太后',era:'清',tag:'晚清实际统治者',gender:'f',s:{dec:9,wis:8,rom:5,opt:4,per:9,ind:9,gen:3,amb:9},desc:'你有慈禧式的掌控欲与生存智慧：在男人主导的权力场里，靠的是对人心的精准拿捏。你不允许局面失控。',quote:'我一日不死，这朝廷就不能散。',bio:'叶赫那拉氏，咸丰帝妃子，同治、光绪两朝的实际统治者，临朝听政近半个世纪。她历经内忧外患，主持洋务运动，也因签订诸多不平等条约而备受争议，是晚清历史绕不开的人物。',self:'这个位子不是谁让给我的，是我自己一点点争来的。风浪越大，我越不能倒——倒下了，什么都完了。'},
+ {name:'萧太后',era:'辽',tag:'萧太后',gender:'f',s:{dec:9,wis:9,rom:5,opt:6,per:9,ind:8,gen:6,amb:9},desc:'你有萧太后式的外柔内刚：既能稳住内部，也能亲自上阵。你让"女性"和"统帅"这两个词不再矛盾。',quote:'我从没问过自己该不该站在这里。',bio:'萧绰，小字燕燕，辽景宗皇后。景宗死后，她临朝称制二十余年，主持对宋战争，澶渊之盟后维持辽宋百年和平。她是中国历史上少有的兼具政治与军事才能的女性统治者。',self:'别人等着看我怎么处理孤儿寡母的局面，我偏要亲自带兵给他们看。朝堂和战场，我都不陌生。'},
+ {name:'长孙皇后',era:'唐',tag:'文德皇后',gender:'f',s:{dec:6,wis:9,rom:6,opt:7,per:8,ind:6,gen:10,amb:4},desc:'你有长孙皇后式的智慧：不争前台，却能在最关键的时候拉住局面。你的力量，藏在分寸感里。',quote:'不以私恩乱公法。',bio:'长孙氏，唐太宗李世民的皇后，出身鲜卑贵族。她贤德谨慎，常以温和的方式劝谏太宗，抑制外戚势力，被后世视为贤后的典范。她去世后，太宗再未立后。',self:'我不需要站在朝堂上，也能让他听见我的意见。真正管用的话，从来不用大声说。'},
+ {name:'李清照',era:'宋',tag:'词人',gender:'f',s:{dec:5,wis:9,rom:10,opt:4,per:8,ind:8,gen:5,amb:4},desc:'你像李清照一样敏感而丰沛，对情绪和美感有极强的感知力。外在柔和，内在却有一股不肯低头的韧劲。',quote:'生当作人杰，死亦为鬼雄。',bio:'号易安居士，宋代杰出女词人。前期生活优裕，词风清丽；南渡后家国破碎，作品转为沉郁悲怆。她在男性主导的文坛中以词作立足，被后世誉为"一代词宗"。',self:'我写过"知否知否"，也写过"人比黄花瘦"。生活把我的词分成了两半，但那股较真的劲儿从没变。感受力不是脆弱，是活得更深。'}
+];
+
+var mode='all',step=0,answers=new Array(25).fill(null),locked=false,lastResult=null;
+function $(id){return document.getElementById(id)}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});$(id).classList.add('active')}
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('on')},1800)}
+
+$('pwd').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,4)});
+function unlock(){
+  if($('pwd').value==='8888'){$('err').textContent='';show('gender')}
+  else{$('err').textContent='密码不正确，请重新输入';var g=$('gate');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');$('pwd').value='';$('pwd').focus()}
+}
+$('unlockBtn').addEventListener('click',unlock);
+$('pwd').addEventListener('keydown',function(e){if(e.key==='Enter')unlock()});
+
+$('gList').addEventListener('click',function(e){
+  var c=e.target.closest('.g-card');if(!c)return;
+  this.querySelectorAll('.g-card').forEach(function(x){x.classList.remove('sel')});
+  c.classList.add('sel');mode=c.dataset.mode;
+});
+$('startBtn').addEventListener('click',function(){step=0;answers=new Array(25).fill(null);renderQuiz();show('quiz')});
+
+function renderQuiz(){
+  locked=false;
+  var item=Q[step];
+  $('progressText').textContent='第 '+(step+1)+' 题 / 共 25 题';
+  $('progressBar').style.width=((step+1)/25*100)+'%';
+  $('backBtn').disabled=step===0;
+  var html='<div class="q-num">QUESTION '+(step+1<10?'0':'')+(step+1)+'</div><div class="q-text">'+item.q+'</div><div class="opts">';
+  for(var i=0;i<item.o.length;i++){
+    html+='<div class="opt'+(answers[step]===i?' sel':'')+'" data-i="'+i+'"><span class="k">'+"ABCD"[i]+'</span><span>'+item.o[i][0]+'</span></div>';
+  }
+  html+='</div>';
+  $('qCard').innerHTML=html;
+  $('qCard').querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(locked)return;locked=true;
+      var i=parseInt(this.dataset.i,10);answers[step]=i;
+      this.parentNode.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')});
+      this.classList.add('sel');
+      setTimeout(function(){
+        if(step<24){step++;renderQuiz()}
+        else{showResult()}
+      },260);
+    });
+  });
+}
+$('backBtn').addEventListener('click',function(){if(step>0){step--;renderQuiz()}});
+
+function similarity(u,f){
+  var a=TRAITS.map(function(k){return u[k]||0}),b=TRAITS.map(function(k){return f.s[k]||0});
+  var am=a.reduce(function(x,y){return x+y},0)/a.length,bm=b.reduce(function(x,y){return x+y},0)/b.length;
+  var dot=0,na=0,nb=0;
+  for(var i=0;i<a.length;i++){var x=a[i]-am,y=b[i]-bm;dot+=x*y;na+=x*x;nb+=y*y}
+  return (na&&nb)?dot/Math.sqrt(na*nb):0;
+}
+var REAL={
+ dec:'做决定时你往往不拖泥带水，别人还在权衡，你已经在往前走。',
+ wis:'你习惯先把信息理清再出手，逻辑感和判断力是你被信任的原因。',
+ rom:'你对情绪和美感很敏锐，容易被一个细节打动，也擅长制造浪漫。',
+ opt:'遇到挫折你恢复得比大多数人快，很少把自己长期困在坏情绪里。',
+ per:'你能为目标长期坚持，抗压和耐力是你最被低估的实力。',
+ ind:'你需要自己的空间，不喜欢被安排，更愿意按自己的节奏来。',
+ gen:'你顾及身边人的感受，是团队里那个让人安心的存在。',
+ amb:'你心里总有一股往上走的劲儿，愿意为更大的目标付出。'
+};
+var RISK={
+ dec:'追求速度有时会让你跳过关键细节，重大决定前给自己留一晚冷静期。',
+ wis:'想得太多容易变成犹豫，别让"再想想"拖住了本该迈出的那一步。',
+ rom:'高感知力也意味着更容易内耗，记得给情绪设一道边界。',
+ opt:'总说"没事"可能让真实需求被忽略，适度表达比硬撑更重要。',
+ per:'习惯硬扛容易透支，学会求助不是软弱，而是对自己负责。',
+ ind:'过度独立会让别人难以靠近，适当示弱反而是关系的黏合剂。',
+ gen:'太在意别人的感受容易委屈自己，你的需求同样值得被看见。',
+ amb:'进取心带来的焦虑别忽视，允许自己有停下来喘口气的时刻。'
+};
+var SHINE={
+ dec:'你身上最亮的一点，是敢在众人犹豫时先把方向定下来。这种"拍板"的能力会让身边的人不自觉地向你靠拢，是你天然的号召力。',
+ wis:'你的光芒来自清醒的判断力：再乱的局面到你手里都能理出头绪。别人未必说得出好在哪，但就是愿意相信你的结论。',
+ rom:'你有一份珍贵的感受力，能把平凡的日子过出诗意。你捕捉细节的能力，让你在审美、表达与安慰他人时格外动人。',
+ opt:'你的乐观是有感染力的光。遇到难题你很少长期陷在情绪里，还能带着周围人一起往前走——这份恢复力比你想的更稀有。',
+ per:'你身上有一种不声张的坚韧：别人看不到你熬过的夜，但时间会替你证明，你是那个能把长路走完的人。',
+ ind:'你的光在于清醒而独立：不轻易随大流，也不把选择权交出去。这份按自己节奏来的定力，是很难被复制的底色。',
+ gen:'你的温和本身就是一种力量。你让别人觉得安心、被看见，很多人愿意把心里话讲给你听，这就是你最柔软也最坚固的光。',
+ amb:'你的进取心很亮：不满足于"还可以"，总想再往前一步。这种向上的冲动，会推着你不断跨过原来的边界。'
+};
+var HIDDEN={
+ dec:'你其实比自己以为的更能决断，只是习惯先听完别人的意见。那句关键时刻脱口而出的"就这么定"，常常让局面豁然开朗。',
+ wis:'你有一种后知后觉的洞察力：当时没说出口的想法，事后往往被证明是对的。试着把它们写下来，这会成为你的隐形武器。',
+ rom:'你心里藏着很细腻的感知，只是不常表露。这份能力让你在创作、审美或安慰他人时，有超出预期的分寸感。',
+ opt:'你比自己以为的更扛得住事。很多次你以为撑不过去，最后都走过来了——这份恢复力一直被你悄悄低估。',
+ per:'你有长期投入的潜质，只是不喜欢被督促。一旦找到真正感兴趣的事，你能坚持得比谁都久。',
+ ind:'你其实很能独立解决问题，只是平时愿意配合别人。给自己留一段不被打扰的时间，你会发现效率惊人。',
+ gen:'你察觉气氛变化的能力被低估了。若把它用在沟通与协调上，会是天然的隐性优势。',
+ amb:'你有不服输的一面，只是不轻易亮出来。当某件事真正触动你，你的行动力会超出所有人的预期。'
+};
+var ADVANTAGE={
+ dec:'长期看，决断力会帮你抓住别人错过的窗口。经验越丰富，你越能在信息不完备时做出对的选择。',
+ wis:'长期看，你的思考深度会形成复利。局面越复杂，越能体现你"看得比别人远半步"的价值。',
+ rom:'长期看，你的感知力会成为创作的燃料，让你在需要共情与审美的领域持续产出有温度的东西。',
+ opt:'长期看，心态弹性是你最大的护城河。人生越往后，越拼谁恢复得快——这一点你天生占优。',
+ per:'长期看，坚持会沉淀成别人难以复制的积累。时间是你最好的盟友，不必急着和别人比速度。',
+ ind:'长期看，独立会让你少走很多"别人都在走所以我也走"的弯路。守住自己的判断，路会越走越宽。',
+ gen:'长期看，善意会积累成信任。别人愿意长期与你合作，往往不是因为利益，而是因为你让人安心。',
+ amb:'长期看，进取心会拉开差距。目标感加上持续行动，会让你在几年后回头看时，感谢现在的自己。'
+};
+function normUser(scores,maxv){var o={};TRAITS.forEach(function(t){o[t]=Math.round((scores[t]||0)/maxv*10)});return o}
+function radarSVG(u,fv){
+  var cx=150,cy=150,R=110,n=TRAITS.length;
+  function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+  function poly(arr,r){return arr.map(function(v,i){var p=pt(i,r*v/10);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
+  var s='<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">';
+  [2,4,6,8,10].forEach(function(lv){s+='<polygon points="'+poly(TRAITS.map(function(){return lv}),R)+'" fill="none" stroke="#d7eaff" stroke-width="1"/>'});
+  TRAITS.forEach(function(t,i){var p=pt(i,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e4f0fa" stroke-width="1"/>'});
+  var uv=TRAITS.map(function(t){return Math.max(0,Math.min(10,u[t]||0))}),fv2=TRAITS.map(function(t){return fv[t]||0});
+  s+='<polygon points="'+poly(fv2,R)+'" fill="rgba(63,151,224,.20)" stroke="#3f97e0" stroke-width="2"/>';
+  s+='<polygon points="'+poly(uv,R)+'" fill="rgba(242,166,90,.16)" stroke="#f2a65a" stroke-width="2" stroke-dasharray="5 4"/>';
+  TRAITS.forEach(function(t,i){var p=pt(i,R+20);var anchor=p[0]<cx-8?'end':(p[0]>cx+8?'start':'middle');s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="'+anchor+'" font-size="12" fill="#708da6">'+TLABEL[t]+'</text>'});
+  return s+'</svg>';
+}
+function showResult(){
+  var scores={};TRAITS.forEach(function(t){scores[t]=0});
+  answers.forEach(function(idx,qi){if(idx!==null){var s=Q[qi].o[idx][1];for(var k in s)scores[k]+=s[k]}});
+  var pool=FIG.filter(function(f){return mode==='all'||f.gender===mode});
+  var list=pool.map(function(f){return {f:f,sim:similarity(scores,f)}}).sort(function(x,y){return y.sim-x.sim});
+  var top=list[0].f,sim=list[0].sim;
+  var pct=Math.round(76+(sim+1)*11);if(pct>99)pct=99;if(pct<76)pct=76;
+  var topTraits=TRAITS.slice().sort(function(a,b){return scores[b]-scores[a]}).slice(0,3);
+  var maxv=scores[topTraits[0]]||1;
+  var u=normUser(scores,maxv);
+  var also=list.slice(1,3).map(function(x){return x.f.name}).join(' · ');
+  var common=TRAITS.filter(function(t){return u[t]>=6&&top.s[t]>=6}).sort(function(a,b){return (u[b]+top.s[b])-(u[a]+top.s[a])}).slice(0,3);
+  if(!common.length)common=TRAITS.slice().sort(function(a,b){return (u[b]+top.s[b])-(u[a]+top.s[a])}).slice(0,2);
+  var low=TRAITS.slice().sort(function(a,b){return u[a]-u[b]}).slice(0,2);
+  var all=TRAITS.slice().sort(function(a,b){return scores[b]-scores[a]});
+  var shineT=all[0],advT=all[1],hiddenT=all[3]||all[2];
+  lastResult={fig:top,pct:pct,scores:scores,topTraits:topTraits,maxv:maxv,u:u,common:common,low:low,shineT:shineT,advT:advT,hiddenT:hiddenT};
+  var h='<div class="res-card">';
+  h+='<div class="res-label">你最像的历史人物是</div>';
+  h+='<div class="avatar">'+top.name.charAt(0)+'</div>';
+  h+='<div class="res-name">'+top.name+'</div>';
+  h+='<div class="res-meta">'+top.era+' · '+top.tag+'</div>';
+  h+='<div class="pct">性格契合度<b>'+pct+'%</b></div>';
+  h+='<div class="res-desc">'+top.desc+'</div>';
+  h+='<div class="res-quote">'+top.quote+'</div>';
+  if(also)h+='<div class="also">其他相似人物：'+also+'</div>';
+  h+='</div>';
+
+  h+='<div class="res-sec"><h3>01 · 人物简介</h3><div class="res-box bio"><p>'+top.bio+'</p></div></div>';
+  h+='<div class="res-sec"><h3>02 · 人物自画像</h3><div class="res-box self"><p>'+top.self+'</p></div></div>';
+
+  h+='<div class="res-sec"><h3>03 · 八维能力结构</h3><div class="radar-wrap">'+radarSVG(u,top.s);
+  h+='<div class="legend"><span><i style="background:#3f97e0"></i>'+top.name+'</span><span><i style="background:#f2a65a"></i>你</span></div>';
+  h+='<div class="dim-grid">';
+  TRAITS.forEach(function(t){h+='<div class="dim"><span class="dot"></span>'+TLABEL[t]+' <b>'+top.s[t]+'</b> / <b style="color:#e08f3d">'+u[t]+'</b></div>'});
+  h+='</div></div></div>';
+
+  h+='<div class="res-sec"><h3>04 · 你与他的共同底色</h3><div class="res-box">';
+  h+='<div class="common-list">';common.forEach(function(t){h+='<span class="common-tag">'+TLABEL[t]+'</span>'});h+='</div>';
+  h+='<p>你和'+top.name+'都在「'+common.map(function(t){return TLABEL[t]}).join('」「')+'」上得分突出。'+top.name+'把这份特质用在'+top.tag+'的路上，而你，也可以用它来处理眼前那些具体的选择。</p></div></div>';
+
+  h+='<div class="res-sec"><h3>05 · 你身上的发光点</h3><div class="shine-box">';
+  h+='<div class="shine-row"><div class="st">✦ 核心光芒 · '+TLABEL[shineT]+'</div><p>'+SHINE[shineT]+'</p></div>';
+  h+='<div class="shine-row"><div class="st">✧ 隐藏天赋 · '+TLABEL[hiddenT]+'<span class="star-tags"><span>待发掘</span></span></div><p>'+HIDDEN[hiddenT]+'</p></div>';
+  h+='<div class="shine-row"><div class="st">✦ 长期优势 · '+TLABEL[advT]+'</div><p>'+ADVANTAGE[advT]+'</p></div>';
+  h+='</div></div>';
+
+  h+='<div class="res-sec"><h3>06 · 现实中的你</h3><div class="res-box"><p>';
+  topTraits.slice(0,2).forEach(function(t,i){h+=(i?'另外，':'')+REAL[t].replace('you','你')});
+  h+='</p><p style="margin-top:10px;color:#708da6">把性格落回日常，你会发现：这些描述其实一直藏在你做选择的方式里。</p></div></div>';
+
+  h+='<div class="res-sec"><h3>07 · 性格盲点与风险提醒</h3><div class="risk-box"><div class="risk-t">这两处值得你留意</div>';
+  low.forEach(function(t){h+='<p>· <b>'+TLABEL[t]+'偏低：</b>'+RISK[t]+'</p>'});
+  h+='<p style="margin-top:10px;color:#a37955">性格没有标准答案，盲点也不是缺点——它只是提醒你，还有另一种处理方式可以试试。</p></div></div>';
+
+  h+='<div class="also" style="text-align:center;margin-top:6px">趣味心理测试 · 结果仅供参考</div>';
+  $('resultCard').innerHTML=h;
+  show('result');
+  window.scrollTo(0,0);
+}
+
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath()}
+function wrap(c,text,x,y,max,line){
+  var line2='';
+  for(var i=0;i<text.length;i++){
+    var ch=text.charAt(i);
+    if(c.measureText(line2+ch).width>max){c.fillText(line2,x,y);line2=ch;y+=line}
+    else line2+=ch;
+  }
+  if(line2)c.fillText(line2,x,y);
+  return y+line;
+}
+function measureLines(c,text,max){
+  var n=1,w=0;
+  for(var i=0;i<text.length;i++){
+    var ch=text.charAt(i);
+    if(ch==='\n'){n++;w=0;continue}
+    var cw=c.measureText(ch).width;
+    if(w+cw>max&&w>0){n++;w=cw}else w+=cw;
+  }
+  return n;
+}
+function radarCanvas(c,cx,cy,R,u,fv){
+  var n=TRAITS.length;
+  function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+  c.lineWidth=1;
+  [2,4,6,8,10].forEach(function(lv){
+    c.strokeStyle='#d7eaff';c.beginPath();
+    for(var i=0;i<n;i++){var p=pt(i,R*lv/10);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}
+    c.closePath();c.stroke();
+  });
+  TRAITS.forEach(function(t,i){var p=pt(i,R);c.strokeStyle='#e4f0fa';c.beginPath();c.moveTo(cx,cy);c.lineTo(p[0],p[1]);c.stroke()});
+  [[TRAITS.map(function(t){return fv[t]||0}),'rgba(63,151,224,.20)','#3f97e0'],[TRAITS.map(function(t){return Math.max(0,Math.min(10,u[t]||0))}),'rgba(242,166,90,.16)','#f2a65a']].forEach(function(set){
+    c.beginPath();
+    for(var i=0;i<n;i++){var p=pt(i,R*set[0][i]/10);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}
+    c.closePath();c.fillStyle=set[1];c.fill();c.strokeStyle=set[2];c.lineWidth=2.5;c.stroke();
+  });
+  TRAITS.forEach(function(t,i){var p=pt(i,R+24);c.fillStyle='#708da6';c.font='500 19px sans-serif';c.textAlign=p[0]<cx-8?'right':(p[0]>cx+8?'left':'center');c.fillText(TLABEL[t],p[0],p[1]+6)});
+}
+$('saveBtn').addEventListener('click',function(){
+  if(!lastResult)return;
+  try{
+    var r=lastResult,f=r.fig;
+    var CH=4800;
+    var cv=document.createElement('canvas');cv.width=750;cv.height=CH;
+    var c=cv.getContext('2d');
+    var g=c.createLinearGradient(0,0,750,CH);g.addColorStop(0,'#dcefff');g.addColorStop(1,'#eef8ff');
+    c.fillStyle=g;c.fillRect(0,0,750,CH);
+    c.fillStyle='rgba(107,182,239,.12)';c.beginPath();c.arc(710,90,180,0,7);c.fill();
+    c.beginPath();c.arc(40,CH-120,160,0,7);c.fill();
+
+    function secTitle(y,text){
+      c.fillStyle='#6bb6ef';rr(c,95,y-18,5,22,2);c.fill();
+      c.fillStyle='#2b6fa8';c.font='700 25px sans-serif';c.textAlign='left';c.fillText(text,112,y);
+      return y+34;
+    }
+    function panel(y,text,opt){
+      opt=opt||{};
+      c.font='400 '+(opt.size||24)+'px sans-serif';
+      var lh=opt.lh||38,pad=20;
+      var lines=measureLines(c,text,560-pad*2-(opt.bar?12:0));
+      var boxH=lines*lh+pad*2;
+      c.save();c.shadowColor='rgba(63,151,224,.10)';c.shadowBlur=18;c.shadowOffsetY=5;
+      c.fillStyle=opt.bg||'#ffffff';rr(c,95,y,560,boxH,18);c.fill();c.restore();
+      if(opt.bar){c.fillStyle='#6bb6ef';rr(c,95,y+18,4,boxH-36,2);c.fill()}
+      c.fillStyle=opt.color||'#3a5670';c.font='400 '+(opt.size||24)+'px sans-serif';
+      wrap(c,text,95+pad+(opt.bar?12:0),y+pad+24,560-pad*2-(opt.bar?12:0),lh);
+      return y+boxH;
+    }
+
+    var y=50;
+    c.save();c.shadowColor='rgba(63,151,224,.18)';c.shadowBlur=30;c.shadowOffsetY=10;
+    c.fillStyle='#fff';rr(c,40,y,670,CH-80,36);c.fill();c.restore();
+    c.textAlign='center';
+    c.fillStyle='#708da6';c.font='500 24px sans-serif';c.fillText('最像你的历史人物',375,y+75);
+    c.fillStyle='#3f97e0';c.font='600 20px sans-serif';c.fillText('性格匹配 · 趣味参考',375,y+112);
+    var ag=c.createLinearGradient(290,y+170,460,y+340);ag.addColorStop(0,'#8fd0ff');ag.addColorStop(1,'#3f97e0');
+    c.fillStyle=ag;c.beginPath();c.arc(375,y+250,88,0,7);c.fill();
+    c.fillStyle='#fff';c.font='700 92px "PingFang SC",sans-serif';c.fillText(f.name.charAt(0),375,y+284);
+    c.fillStyle='#1e3a54';c.font='700 48px sans-serif';c.fillText(f.name,375,y+402);
+    c.fillStyle='#708da6';c.font='400 24px sans-serif';c.fillText(f.era+' · '+f.tag,375,y+442);
+    c.fillStyle='#708da6';c.font='400 22px sans-serif';c.fillText('性格契合度',375,y+502);
+    c.fillStyle='#3f97e0';c.font='800 84px sans-serif';c.fillText(r.pct+'%',375,y+590);
+    y+=640;
+    c.strokeStyle='#d7eaff';c.lineWidth=2;c.beginPath();c.moveTo(95,y);c.lineTo(655,y);c.stroke();
+    y+=40;
+    y=panel(y,f.desc,{size:25,lh:40,bg:'#f7fbff'})+24;
+    y=panel(y,'“'+f.quote+'”',{size:24,lh:38,color:'#2b6fa8',bar:true})+30;
+
+    y=secTitle(y,'01 · 人物简介');y=panel(y,f.bio,{size:24,lh:38,bg:'#f2f9ff'})+28;
+    y=secTitle(y,'02 · 人物自画像');y=panel(y,f.self,{size:24,lh:38,color:'#2b5b85',bar:true})+28;
+
+    y=secTitle(y,'03 · 八维能力结构');
+    c.save();c.shadowColor='rgba(63,151,224,.10)';c.shadowBlur=18;c.shadowOffsetY=5;
+    c.fillStyle='#fff';rr(c,95,y,560,340,18);c.fill();c.restore();
+    radarCanvas(c,375,y+160,105,r.u,f.s);
+    c.fillStyle='#3f97e0';c.beginPath();c.arc(255,y+309,7,0,7);c.fill();
+    c.fillStyle='#708da6';c.font='400 19px sans-serif';c.textAlign='left';c.fillText(f.name,268,y+316);
+    c.fillStyle='#f2a65a';c.beginPath();c.arc(405,y+309,7,0,7);c.fill();
+    c.fillStyle='#708da6';c.fillText('你',418,y+316);
+    y+=354;
+    TRAITS.forEach(function(t,i){
+      var x=95+(i%2)*285,yy=y+Math.floor(i/2)*42;
+      c.fillStyle='#1e3a54';c.font='500 20px sans-serif';c.textAlign='left';
+      c.fillText(TLABEL[t]+'  '+f.s[t]+' / '+r.u[t],x,yy+6);
+      c.fillStyle='#e8f4ff';rr(c,x+112,yy-7,150,12,6);c.fill();
+      c.fillStyle='#6bb6ef';rr(c,x+112,yy-7,Math.max(4,f.s[t]/10*150),12,6);c.fill();
+      c.fillStyle='#f2a65a';rr(c,x+112,yy+9,Math.max(4,r.u[t]/10*150),8,4);c.fill();
+    });
+    y+=Math.ceil(TRAITS.length/2)*42+28;
+
+    y=secTitle(y,'04 · 你与他的共同底色');
+    y=panel(y,'你们都在「'+r.common.map(function(t){return TLABEL[t]}).join('」「')+'」上得分突出。'+f.name+'把这份特质用在'+f.tag+'的路上，而你，也可以用它来处理眼前那些具体的选择。',{size:24,lh:38,bg:'#f2f9ff'})+28;
+
+    y=secTitle(y,'05 · 你身上的发光点');
+    var shineItems=[
+      ['✦ 核心光芒 · '+TLABEL[r.shineT],SHINE[r.shineT]],
+      ['✧ 隐藏天赋 · '+TLABEL[r.hiddenT],HIDDEN[r.hiddenT]],
+      ['✦ 长期优势 · '+TLABEL[r.advT],ADVANTAGE[r.advT]]
+    ];
+    c.font='400 24px sans-serif';
+    var shineH=shineItems.reduce(function(sum,it){return sum+34+measureLines(c,it[1],500)*38+16},0)+24;
+    c.fillStyle='#fffaf0';rr(c,95,y,560,shineH,18);c.fill();
+    c.strokeStyle='#ffe6b8';c.lineWidth=2;c.stroke();
+    var sy=y+30;
+    shineItems.forEach(function(it){
+      c.fillStyle='#a9762b';c.font='700 22px sans-serif';c.textAlign='left';c.fillText(it[0],118,sy);
+      sy+=34;
+      c.fillStyle='#6d5636';c.font='400 24px sans-serif';sy=wrap(c,it[1],118,sy,500,38)+16;
+    });
+    y+=shineH+28;
+
+    var realText=r.topTraits.slice(0,2).map(function(t){return REAL[t].replace('you','你')}).join('');
+
+    y=secTitle(y,'06 · 现实中的你');y=panel(y,realText,{size:24,lh:38})+28;
+
+    y=secTitle(y,'07 · 性格盲点与风险提醒');
+    var riskText=r.low.map(function(t){return '· '+TLABEL[t]+'偏低：'+RISK[t]}).join('\n');
+    c.font='400 24px sans-serif';var riskLines=0;riskText.split('\n').forEach(function(ln){riskLines+=measureLines(c,'  '+ln,520)});
+    var riskH=riskLines*38+70;
+    c.fillStyle='#fff8f2';rr(c,95,y,560,riskH,18);c.fill();
+    c.strokeStyle='#ffe0c4';c.lineWidth=2;c.stroke();
+    c.fillStyle='#b46a2a';c.font='700 23px sans-serif';c.textAlign='left';c.fillText('这两处值得你留意',118,y+40);
+    c.fillStyle='#7a5b40';c.font='400 24px sans-serif';var ry=y+78;
+    riskText.split('\n').forEach(function(ln){ry=wrap(c,'  '+ln,112,ry,520,38)+8});
+    y+=riskH+34;
+
+    c.textAlign='center';c.fillStyle='#9ab4c9';c.font='400 20px sans-serif';c.fillText('趣味心理测试 · 结果仅供参考',375,y+10);
+
+    var out=document.createElement('canvas');out.width=750;out.height=Math.min(CH,Math.ceil(y+60));
+    out.getContext('2d').drawImage(cv,0,0,0,0,750,out.height);
+    var url=out.toDataURL('image/png');
+    var a=document.createElement('a');a.href=url;a.download='最像我的历史人物_'+f.name+'.png';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    toast('结果长图已保存');
+  }catch(e){toast('保存失败：'+e.message)}
+});
+$('againBtn').addEventListener('click',function(){show('gender')});
+</script>
+</body>
+</html>
