@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#eaf5ff">
+<meta name="theme-color" content="#f2ecfb">
 <title>最像你的历史人物</title>
 <style>
 :root{
-  --bg:#eaf5ff;--bg2:#f7fbff;--card:#ffffff;
-  --line:#d7eaff;--blue:#3f97e0;--blue2:#6bb6ef;--deep:#2b6fa8;
-  --ink:#1e3a54;--muted:#708da6;--soft:#e8f4ff;
-  --shadow:0 10px 30px rgba(63,151,224,.14);
+  --bg:#f2ecfb;--bg2:#faf7ff;--card:#ffffff;
+  --line:#e5d9f7;--blue:#8b6fd4;--blue2:#b9a2ea;--deep:#6a4fb0;
+  --ink:#33265c;--muted:#8779a8;--soft:#f1eafc;
+  --shadow:0 10px 30px rgba(139,111,212,.14);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:#dceeff;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+html,body{margin:0;padding:0;background:#e8def8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
 .app{max-width:480px;margin:0 auto;min-height:100vh;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);position:relative;overflow:hidden}
-.app:before,.app:after{content:"";position:absolute;border-radius:50%;background:rgba(107,182,239,.14);pointer-events:none}
+.app:before,.app:after{content:"";position:absolute;border-radius:50%;background:rgba(185,162,234,.14);pointer-events:none}
 .app:before{width:260px;height:260px;top:-90px;right:-90px}
 .app:after{width:200px;height:200px;bottom:-80px;left:-70px}
 .screen{display:none;padding:36px 24px 48px;position:relative;z-index:1;animation:fade .35s ease both;min-height:100vh}
@@ -26,8 +26,8 @@ h1{font-size:26px;line-height:1.4;margin:18px 0 8px;text-align:center;letter-spa
 .lock{width:74px;height:74px;margin:26px auto 4px;background:var(--card);border-radius:24px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
 .pwd-wrap{margin:0 auto 14px;max-width:260px}
 #pwd{width:100%;height:58px;text-align:center;font-size:30px;letter-spacing:14px;border:2px solid var(--line);background:var(--card);border-radius:16px;outline:none;color:var(--ink);transition:.2s}
-#pwd:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(107,182,239,.18)}
-.primary{width:100%;height:54px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;font-size:17px;font-weight:600;letter-spacing:1px;box-shadow:0 8px 20px rgba(63,151,224,.28);cursor:pointer;transition:.15s}
+#pwd:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(185,162,234,.18)}
+.primary{width:100%;height:54px;border:none;border-radius:16px;background:linear-gradient(135deg,var(--blue2),var(--blue));color:#fff;font-size:17px;font-weight:600;letter-spacing:1px;box-shadow:0 8px 20px rgba(139,111,212,.28);cursor:pointer;transition:.15s}
 .primary:active{transform:scale(.98)}
 .ghost{width:100%;height:50px;margin-top:12px;border:1.5px solid var(--line);background:transparent;border-radius:16px;color:var(--blue);font-size:15px;cursor:pointer}
 .err{height:22px;text-align:center;color:#e06060;font-size:13px;margin:10px 0 0}
@@ -44,7 +44,7 @@ h1{font-size:26px;line-height:1.4;margin:18px 0 8px;text-align:center;letter-spa
 .g-card.sel .g-check{opacity:1}
 .quiz-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .back{border:none;background:none;color:var(--blue);font-size:14px;padding:6px 0;cursor:pointer}
-.back:disabled{color:#b8cfe2;cursor:default}
+.back:disabled{color:#cbbce8;cursor:default}
 #progressText{font-size:13px;color:var(--muted)}
 .progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:24px}
 #progressBar{height:100%;width:4%;background:linear-gradient(90deg,var(--blue2),var(--blue));border-radius:99px;transition:width .3s}
@@ -60,12 +60,14 @@ h1{font-size:26px;line-height:1.4;margin:18px 0 8px;text-align:center;letter-spa
 .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
 .res-card{background:var(--card);border-radius:22px;padding:26px 20px;box-shadow:var(--shadow);text-align:center;margin-bottom:20px}
 .res-label{font-size:13px;color:var(--muted);letter-spacing:1px}
-.avatar{width:104px;height:104px;margin:16px auto 12px;border-radius:50%;background:linear-gradient(145deg,#8fd0ff,#3f97e0);color:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;box-shadow:0 10px 24px rgba(63,151,224,.35)}
+.avatar{width:104px;height:104px;margin:16px auto 12px;border-radius:50%;background:linear-gradient(145deg,#c3b0ec,#8b6fd4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:700;box-shadow:0 10px 24px rgba(139,111,212,.35)}
 .res-name{font-size:28px;font-weight:700;margin:0}
-.res-meta{font-size:13px;color:var(--muted);margin:6px 0 18px}
+.res-meta{font-size:13px;color:var(--muted);margin:6px 0 8px}
+.res-brief{font-size:13px;line-height:1.7;color:#6a5a94;background:var(--soft);border-radius:12px;padding:8px 12px;margin:0 0 18px}
+.res-brief b{color:var(--blue);font-weight:700}
 .pct{font-size:13px;color:var(--muted)}
 .pct b{display:block;font-size:54px;color:var(--blue);line-height:1.15;font-weight:800}
-.res-desc{text-align:left;font-size:14px;line-height:1.85;color:#3a5670;background:var(--bg2);border-radius:14px;padding:14px 16px;margin:16px 0}
+.res-desc{text-align:left;font-size:14px;line-height:1.85;color:#4a3d70;background:var(--bg2);border-radius:14px;padding:14px 16px;margin:16px 0}
 .res-quote{text-align:left;font-size:13px;color:var(--deep);font-style:italic;border-left:3px solid var(--blue2);padding-left:12px;margin:0 0 18px;line-height:1.6}
 .traits{text-align:left;margin-bottom:14px}
 .traits h3{font-size:13px;color:var(--muted);margin:0 0 10px;font-weight:600}
@@ -77,10 +79,10 @@ h1{font-size:26px;line-height:1.4;margin:18px 0 8px;text-align:center;letter-spa
 .res-sec{text-align:left;margin-bottom:22px}
 .res-sec h3{font-size:15px;margin:0 0 10px;font-weight:700;color:var(--deep);display:flex;align-items:center;gap:8px}
 .res-sec h3:before{content:"";width:4px;height:15px;border-radius:2px;background:var(--blue2)}
-.res-box{background:var(--card);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow);font-size:14px;line-height:1.85;color:#3a5670}
+.res-box{background:var(--card);border-radius:18px;padding:16px 17px;box-shadow:var(--shadow);font-size:14px;line-height:1.85;color:#4a3d70}
 .res-box p{margin:0}
-.res-box.bio{background:linear-gradient(135deg,#f2f9ff,#e8f4ff)}
-.res-box.self{position:relative;font-style:italic;color:#2b5b85}
+.res-box.bio{background:linear-gradient(135deg,#f6f1fd,#f1eafc)}
+.res-box.self{position:relative;font-style:italic;color:#5e4a98}
 .res-box.self:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--blue2)}
 .radar-wrap{background:var(--card);border-radius:18px;padding:12px 10px 14px;box-shadow:var(--shadow);text-align:center}
 .radar-wrap svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
@@ -93,25 +95,30 @@ h1{font-size:26px;line-height:1.4;margin:18px 0 8px;text-align:center;letter-spa
 .dot.me{background:#f2a65a}
 .common-list{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .common-tag{background:var(--soft);border:1px solid var(--line);color:var(--deep);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:600}
-.risk-box{background:#fff8f2;border:1px solid #ffe0c4;border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)}
-.risk-box .risk-t{font-size:14px;font-weight:700;color:#b46a2a;margin-bottom:8px}
-.risk-box p{font-size:14px;line-height:1.85;color:#7a5b40;margin:0 0 8px}
+.risk-box{background:#f4eefc;border:1px solid #dcc9ef;border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)}
+.risk-box .risk-t{font-size:14px;font-weight:700;color:#8a5fc0;margin-bottom:8px}
+.risk-box p{font-size:14px;line-height:1.85;color:#5c4a78;margin:0 0 8px}
 .risk-box p:last-child{margin-bottom:0}
-.shine-box{background:linear-gradient(135deg,#fffaf0,#fff4dc);border:1px solid #ffe6b8;border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)}
+.shine-box{background:linear-gradient(135deg,#f6f0ff,#efe5fb);border:1px solid #d9c6f0;border-radius:18px;padding:16px 17px;box-shadow:var(--shadow)}
 .shine-row{margin-bottom:14px}
 .shine-row:last-child{margin-bottom:0}
-.shine-row .st{font-size:14px;font-weight:700;color:#a9762b;margin-bottom:4px}
-.shine-row p{font-size:14px;line-height:1.85;color:#6d5636;margin:0}
+.shine-row .st{font-size:14px;font-weight:700;color:#8a5fc0;margin-bottom:4px}
+.shine-row p{font-size:14px;line-height:1.85;color:#5c4a78;margin:0}
 .star-tags{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:6px}
-.star-tags span{background:#ffe9bd;color:#9a6b25;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
-.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(30,58,84,.9);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
+.star-tags span{background:#e3d2f5;color:#7a55ad;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}
+.lines-box{background:linear-gradient(135deg,#f6f0ff,#efe7fd);border:1px solid #e0d2f5;border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.line{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed #ddd0f0}
+.line:last-child{border-bottom:none;padding-bottom:2px}
+.line span{font-size:12px;font-weight:800;color:#a78ae6;background:#fff;border-radius:8px;padding:3px 7px;flex:0 0 auto}
+.line p{margin:0;font-size:14px;line-height:1.75;color:#4a3d70;font-style:italic}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(51,38,92,.9);color:#fff;padding:10px 20px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
 <div class="app">
   <section id="gate" class="screen active">
-    <div class="lock"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#3f97e0" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="#3f97e0" stroke="none"/></svg></div>
+    <div class="lock"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#8b6fd4" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="#8b6fd4" stroke="none"/></svg></div>
     <h1>访问验证</h1>
     <p class="sub">请输入 4 位数字密码<br>验证通过后开启测试</p>
     <div class="pwd-wrap"><input id="pwd" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></div>
@@ -277,6 +284,60 @@ var RISK={
  gen:'太在意别人的感受容易委屈自己，你的需求同样值得被看见。',
  amb:'进取心带来的焦虑别忽视，允许自己有停下来喘口气的时刻。'
 };
+var BRIEF={
+ '秦始皇':'目标坚定、魄力超群，凡认准的事就以极强的执行力推进到底，擅长建立秩序。',
+ '刘邦':'胸襟开阔、知人善任，能把比自己强的人聚到一起，务实又能容人。',
+ '汉武帝':'雄才大略、敢作敢为，不安于守成，永远想把格局再撑大一圈。',
+ '曹操':'果断进取、唯才是举，看得清机会也扛得住压力，天生的破局者。',
+ '刘备':'仁厚坚韧、极得人心，善于用真诚凝聚同伴，再难的处境也不轻易放弃。',
+ '司马懿':'隐忍善谋、极有耐心，不争一时长短，最擅长在沉默中积蓄力量。',
+ '唐太宗':'格局开阔、从善如流，能听进逆耳忠言，也敢在关键时刻自己拍板。',
+ '宋太祖':'沉稳务实、以制度解决问题，不靠意气用事，出手克制而有效。',
+ '成吉思汗':'意志如铁、善于凝聚，从一无所有开创广阔天地，开拓力惊人。',
+ '明太祖':'坚韧务实、纪律严明，从最底层一路拼出天下，信奉努力胜过天赋。',
+ '明成祖':'强势果敢、亲力亲为，目标一定就带头上阵，用行动证明一切。',
+ '康熙':'格局宏大、沉得住气，能在复杂局面里抓住主线，一步步把事做成。',
+ '雍正':'理性勤勉、极度较真，不信运气只信日复一日的较真与坚持。',
+ '诸葛亮':'深谋远虑、尽职可靠，凡事谋定而后动，是让人安心的智囊。',
+ '李白':'洒脱浪漫、才华横溢，讨厌被束缚，按自己的节奏活得自在。',
+ '苏轼':'豁达乐观、幽默有才，顺境逆境都能把日子过得有滋有味。',
+ '岳飞':'赤诚坚毅、责任感强，认定的事坚持到底，原则感令人敬重。',
+ '项羽':'热血直接、有傲骨，讨厌算计，要么不做、要么做到极致。',
+ '武则天':'魄力非凡、敢破规则，目标清晰手段果断，在质疑中走出自己的路。',
+ '吕后':'隐忍果决、镇得住场面，柔和时能忍，该出手时绝不迟疑。',
+ '孝庄太后':'智慧隐忍、以柔克刚，不争虚名却总能在变局中把大事办成。',
+ '慈禧太后':'掌控力强、精于识人用人，风浪越大越能稳住局面。',
+ '萧太后':'外柔内刚、胆识过人，朝堂与战场都能掌控，兼具政治与军事才能。',
+ '长孙皇后':'温和睿智、分寸感极佳，不争前台却能在关键时刻拉住局面。',
+ '李清照':'敏感丰沛、才情出众，感受力极强，柔弱外表下有不肯低头的韧劲。'
+};
+var LINES={
+ '秦始皇':['我定的规矩，不必问为什么。','别怕难，怕的是不敢把难的事做完。','你若认准了方向，就把路铺到底。'],
+ '刘邦':['论本事我不如他们，但他们都愿意跟我。','把合适的人放在合适的位置，事情就成了。','你不用样样第一，能容人就能成事。'],
+ '汉武帝':['守成守不出一个新天地。','我要的，是把这个时代再撑大一圈。','你心里的那点不甘，别轻易放下。'],
+ '曹操':['机会摆在眼前，先拿下再说。','别人怎么说我不在乎，我只问这一步够不够果断。','你敢担结果，就敢做决定。'],
+ '刘备':['我起兵时什么都没有，有的只是几个愿意跟我的人。','只要不丢掉人心，就还有翻盘的机会。','你待人真诚，这本身就是本事。'],
+ '司马懿':['我不急着亮牌，时间站在有耐心的人这边。','别人以为我在退让，其实我在等一个更好的时机。','你沉得住气，这是很多人没有的能力。'],
+ '唐太宗':['打天下靠武力，治天下得靠听得进话。','有人常顶撞我，但我需要这样的人。','你能听进不同声音，就少犯一半的错。'],
+ '宋太祖':['能用一杯酒解决的事，就不必动刀。','权力握得太紧反而容易碎。','你用制度解决问题，比靠意气高明。'],
+ '成吉思汗':['散着的羊群只会被狼吃。','拧成一股，才能走出草原。','你从无到有的那股劲，别丢。'],
+ '明太祖':['我从泥里爬出来，知道饿是什么滋味。','规矩立下来，谁都不能例外。','你熬得住，这就是最大的本钱。'],
+ '明成祖':['他们说我得位不正，那我就做出他们做不到的成绩。','迁都、下西洋、修大典，我要让所有人闭嘴。','你用行动说话，比解释有力。'],
+ '康熙':['先把局面看清楚，再一点点把主动权拿回来。','坐得住，才走得远。','你能在复杂里找到主线，这很难得。'],
+ '雍正':['我不求所有人喜欢我。','把该办的事办了，比留下好名声重要。','你较真的那股劲，时间会给你回报。'],
+ '诸葛亮':['我愿做一把校准过的尺。','交给我的事，都要被安排得妥妥当当。','你替别人操心时，也留一点精力给自己。'],
+ '李白':['给我一片山水、一壶酒，就能把烦恼丢到脑后。','我不擅长循规蹈矩，但擅长把日子过成诗。','你按自己的节奏活，就很好。'],
+ '苏轼':['雨里走路，也能走得很有节奏。','困难来了，先接受它，再把它变成段子。','你遇事能翻篇，这是了不起的本事。'],
+ '岳飞':['我认准的事，就不会半途而废。','哪怕全世界都劝我算了，我也会做完。','你不肯让步的那点坚持，值得守住。'],
+ '项羽':['要么不做，要做就做到极致。','我讨厌算计，喜欢正面迎上去。','你的坦荡，比圆滑更难得。'],
+ '武则天':['别人说我不该站在这里，我偏要站给他们看。','规则若是别人定的，那我就自己写一条。','别急着辩解，做成给他们看。'],
+ '吕后':['那些年若没人镇住场面，天下早就乱了。','我可以忍，但底线不能碰。','你柔软时能忍、关键时不退，这很稳。'],
+ '孝庄太后':['真正要紧的事，往往发生在没人注意的地方。','我能忍，也能等。','不争虚名的人，往往把事办成了。'],
+ '慈禧太后':['这个位子不是谁让给我的，是我自己争来的。','风浪越大，我越不能倒。','你稳得住场面的能力，是练出来的。'],
+ '萧太后':['别人等着看我怎么处理局面，我偏要亲自带兵给他们看。','朝堂和战场，我都不陌生。','你外柔内刚，别低估自己。'],
+ '长孙皇后':['真正管用的话，从来不用大声说。','我不需要站在朝堂上，也能让他听见。','你的分寸感，是一种很高级的力量。'],
+ '李清照':['生活把我的词分成了两半，但那股较真的劲儿没变。','感受力不是脆弱，是活得更深。','你敏感而坚韧，这是很珍贵的底色。']
+};
 var SHINE={
  dec:'你身上最亮的一点，是敢在众人犹豫时先把方向定下来。这种"拍板"的能力会让身边的人不自觉地向你靠拢，是你天然的号召力。',
  wis:'你的光芒来自清醒的判断力：再乱的局面到你手里都能理出头绪。别人未必说得出好在哪，但就是愿意相信你的结论。',
@@ -313,12 +374,12 @@ function radarSVG(u,fv){
   function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
   function poly(arr,r){return arr.map(function(v,i){var p=pt(i,r*v/10);return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
   var s='<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">';
-  [2,4,6,8,10].forEach(function(lv){s+='<polygon points="'+poly(TRAITS.map(function(){return lv}),R)+'" fill="none" stroke="#d7eaff" stroke-width="1"/>'});
-  TRAITS.forEach(function(t,i){var p=pt(i,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e4f0fa" stroke-width="1"/>'});
+  [2,4,6,8,10].forEach(function(lv){s+='<polygon points="'+poly(TRAITS.map(function(){return lv}),R)+'" fill="none" stroke="#e5d9f7" stroke-width="1"/>'});
+  TRAITS.forEach(function(t,i){var p=pt(i,R);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#ece3f8" stroke-width="1"/>'});
   var uv=TRAITS.map(function(t){return Math.max(0,Math.min(10,u[t]||0))}),fv2=TRAITS.map(function(t){return fv[t]||0});
-  s+='<polygon points="'+poly(fv2,R)+'" fill="rgba(63,151,224,.20)" stroke="#3f97e0" stroke-width="2"/>';
+  s+='<polygon points="'+poly(fv2,R)+'" fill="rgba(139,111,212,.20)" stroke="#8b6fd4" stroke-width="2"/>';
   s+='<polygon points="'+poly(uv,R)+'" fill="rgba(242,166,90,.16)" stroke="#f2a65a" stroke-width="2" stroke-dasharray="5 4"/>';
-  TRAITS.forEach(function(t,i){var p=pt(i,R+20);var anchor=p[0]<cx-8?'end':(p[0]>cx+8?'start':'middle');s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="'+anchor+'" font-size="12" fill="#708da6">'+TLABEL[t]+'</text>'});
+  TRAITS.forEach(function(t,i){var p=pt(i,R+20);var anchor=p[0]<cx-8?'end':(p[0]>cx+8?'start':'middle');s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" text-anchor="'+anchor+'" font-size="12" fill="#8779a8">'+TLABEL[t]+'</text>'});
   return s+'</svg>';
 }
 function showResult(){
@@ -343,38 +404,41 @@ function showResult(){
   h+='<div class="avatar">'+top.name.charAt(0)+'</div>';
   h+='<div class="res-name">'+top.name+'</div>';
   h+='<div class="res-meta">'+top.era+' · '+top.tag+'</div>';
+  h+='<div class="res-brief">'+(BRIEF[top.name]||top.desc)+'</div>';
   h+='<div class="pct">性格契合度<b>'+pct+'%</b></div>';
   h+='<div class="res-desc">'+top.desc+'</div>';
   h+='<div class="res-quote">'+top.quote+'</div>';
-  if(also)h+='<div class="also">其他相似人物：'+also+'</div>';
   h+='</div>';
 
-  h+='<div class="res-sec"><h3>01 · 人物简介</h3><div class="res-box bio"><p>'+top.bio+'</p></div></div>';
-  h+='<div class="res-sec"><h3>02 · 人物自画像</h3><div class="res-box self"><p>'+top.self+'</p></div></div>';
+  h+='<div class="res-sec"><h3>01 · 人物自画像</h3><div class="res-box self"><p>'+top.self+'</p></div></div>';
 
-  h+='<div class="res-sec"><h3>03 · 八维能力结构</h3><div class="radar-wrap">'+radarSVG(u,top.s);
-  h+='<div class="legend"><span><i style="background:#3f97e0"></i>'+top.name+'</span><span><i style="background:#f2a65a"></i>你</span></div>';
+  h+='<div class="res-sec"><h3>02 · 八维能力结构</h3><div class="radar-wrap">'+radarSVG(u,top.s);
+  h+='<div class="legend"><span><i style="background:#8b6fd4"></i>'+top.name+'</span><span><i style="background:#f2a65a"></i>你</span></div>';
   h+='<div class="dim-grid">';
   TRAITS.forEach(function(t){h+='<div class="dim"><span class="dot"></span>'+TLABEL[t]+' <b>'+top.s[t]+'</b> / <b style="color:#e08f3d">'+u[t]+'</b></div>'});
   h+='</div></div></div>';
 
-  h+='<div class="res-sec"><h3>04 · 你与他的共同底色</h3><div class="res-box">';
+  h+='<div class="res-sec"><h3>03 · 你与他的共同底色</h3><div class="res-box">';
   h+='<div class="common-list">';common.forEach(function(t){h+='<span class="common-tag">'+TLABEL[t]+'</span>'});h+='</div>';
   h+='<p>你和'+top.name+'都在「'+common.map(function(t){return TLABEL[t]}).join('」「')+'」上得分突出。'+top.name+'把这份特质用在'+top.tag+'的路上，而你，也可以用它来处理眼前那些具体的选择。</p></div></div>';
 
-  h+='<div class="res-sec"><h3>05 · 你身上的发光点</h3><div class="shine-box">';
+  h+='<div class="res-sec"><h3>04 · 你身上的发光点</h3><div class="shine-box">';
   h+='<div class="shine-row"><div class="st">✦ 核心光芒 · '+TLABEL[shineT]+'</div><p>'+SHINE[shineT]+'</p></div>';
   h+='<div class="shine-row"><div class="st">✧ 隐藏天赋 · '+TLABEL[hiddenT]+'<span class="star-tags"><span>待发掘</span></span></div><p>'+HIDDEN[hiddenT]+'</p></div>';
   h+='<div class="shine-row"><div class="st">✦ 长期优势 · '+TLABEL[advT]+'</div><p>'+ADVANTAGE[advT]+'</p></div>';
   h+='</div></div>';
 
-  h+='<div class="res-sec"><h3>06 · 现实中的你</h3><div class="res-box"><p>';
+  h+='<div class="res-sec"><h3>05 · 现实中的你</h3><div class="res-box"><p>';
   topTraits.slice(0,2).forEach(function(t,i){h+=(i?'另外，':'')+REAL[t].replace('you','你')});
-  h+='</p><p style="margin-top:10px;color:#708da6">把性格落回日常，你会发现：这些描述其实一直藏在你做选择的方式里。</p></div></div>';
+  h+='</p><p style="margin-top:10px;color:#8779a8">把性格落回日常，你会发现：这些描述其实一直藏在你做选择的方式里。</p></div></div>';
 
-  h+='<div class="res-sec"><h3>07 · 性格盲点与风险提醒</h3><div class="risk-box"><div class="risk-t">这两处值得你留意</div>';
+  h+='<div class="res-sec"><h3>06 · 性格盲点与风险提醒</h3><div class="risk-box"><div class="risk-t">这两处值得你留意</div>';
   low.forEach(function(t){h+='<p>· <b>'+TLABEL[t]+'偏低：</b>'+RISK[t]+'</p>'});
-  h+='<p style="margin-top:10px;color:#a37955">性格没有标准答案，盲点也不是缺点——它只是提醒你，还有另一种处理方式可以试试。</p></div></div>';
+  h+='<p style="margin-top:10px;color:#8770a0">性格没有标准答案，盲点也不是缺点——它只是提醒你，还有另一种处理方式可以试试。</p></div></div>';
+
+  h+='<div class="res-sec"><h3>07 · 你的三句人物台词</h3><div class="lines-box">';
+  LINES[top.name].forEach(function(line,i){h+='<div class="line"><span>0'+(i+1)+'</span><p>'+line+'</p></div>'});
+  h+='</div></div>';
 
   h+='<div class="also" style="text-align:center;margin-top:6px">趣味心理测试 · 结果仅供参考</div>';
   $('resultCard').innerHTML=h;
@@ -408,17 +472,17 @@ function radarCanvas(c,cx,cy,R,u,fv){
   function pt(i,r){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
   c.lineWidth=1;
   [2,4,6,8,10].forEach(function(lv){
-    c.strokeStyle='#d7eaff';c.beginPath();
+    c.strokeStyle='#e5d9f7';c.beginPath();
     for(var i=0;i<n;i++){var p=pt(i,R*lv/10);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}
     c.closePath();c.stroke();
   });
-  TRAITS.forEach(function(t,i){var p=pt(i,R);c.strokeStyle='#e4f0fa';c.beginPath();c.moveTo(cx,cy);c.lineTo(p[0],p[1]);c.stroke()});
-  [[TRAITS.map(function(t){return fv[t]||0}),'rgba(63,151,224,.20)','#3f97e0'],[TRAITS.map(function(t){return Math.max(0,Math.min(10,u[t]||0))}),'rgba(242,166,90,.16)','#f2a65a']].forEach(function(set){
+  TRAITS.forEach(function(t,i){var p=pt(i,R);c.strokeStyle='#ece3f8';c.beginPath();c.moveTo(cx,cy);c.lineTo(p[0],p[1]);c.stroke()});
+  [[TRAITS.map(function(t){return fv[t]||0}),'rgba(139,111,212,.20)','#8b6fd4'],[TRAITS.map(function(t){return Math.max(0,Math.min(10,u[t]||0))}),'rgba(242,166,90,.16)','#f2a65a']].forEach(function(set){
     c.beginPath();
     for(var i=0;i<n;i++){var p=pt(i,R*set[0][i]/10);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])}
     c.closePath();c.fillStyle=set[1];c.fill();c.strokeStyle=set[2];c.lineWidth=2.5;c.stroke();
   });
-  TRAITS.forEach(function(t,i){var p=pt(i,R+24);c.fillStyle='#708da6';c.font='500 19px sans-serif';c.textAlign=p[0]<cx-8?'right':(p[0]>cx+8?'left':'center');c.fillText(TLABEL[t],p[0],p[1]+6)});
+  TRAITS.forEach(function(t,i){var p=pt(i,R+24);c.fillStyle='#8779a8';c.font='500 19px sans-serif';c.textAlign=p[0]<cx-8?'right':(p[0]>cx+8?'left':'center');c.fillText(TLABEL[t],p[0],p[1]+6)});
 }
 $('saveBtn').addEventListener('click',function(){
   if(!lastResult)return;
@@ -427,14 +491,14 @@ $('saveBtn').addEventListener('click',function(){
     var CH=4800;
     var cv=document.createElement('canvas');cv.width=750;cv.height=CH;
     var c=cv.getContext('2d');
-    var g=c.createLinearGradient(0,0,750,CH);g.addColorStop(0,'#dcefff');g.addColorStop(1,'#eef8ff');
+    var g=c.createLinearGradient(0,0,750,CH);g.addColorStop(0,'#eae1fa');g.addColorStop(1,'#f7f2ff');
     c.fillStyle=g;c.fillRect(0,0,750,CH);
-    c.fillStyle='rgba(107,182,239,.12)';c.beginPath();c.arc(710,90,180,0,7);c.fill();
+    c.fillStyle='rgba(185,162,234,.12)';c.beginPath();c.arc(710,90,180,0,7);c.fill();
     c.beginPath();c.arc(40,CH-120,160,0,7);c.fill();
 
     function secTitle(y,text){
-      c.fillStyle='#6bb6ef';rr(c,95,y-18,5,22,2);c.fill();
-      c.fillStyle='#2b6fa8';c.font='700 25px sans-serif';c.textAlign='left';c.fillText(text,112,y);
+      c.fillStyle='#b9a2ea';rr(c,95,y-18,5,22,2);c.fill();
+      c.fillStyle='#6a4fb0';c.font='700 25px sans-serif';c.textAlign='left';c.fillText(text,112,y);
       return y+34;
     }
     function panel(y,text,opt){
@@ -443,59 +507,67 @@ $('saveBtn').addEventListener('click',function(){
       var lh=opt.lh||38,pad=20;
       var lines=measureLines(c,text,560-pad*2-(opt.bar?12:0));
       var boxH=lines*lh+pad*2;
-      c.save();c.shadowColor='rgba(63,151,224,.10)';c.shadowBlur=18;c.shadowOffsetY=5;
+      c.save();c.shadowColor='rgba(139,111,212,.10)';c.shadowBlur=18;c.shadowOffsetY=5;
       c.fillStyle=opt.bg||'#ffffff';rr(c,95,y,560,boxH,18);c.fill();c.restore();
-      if(opt.bar){c.fillStyle='#6bb6ef';rr(c,95,y+18,4,boxH-36,2);c.fill()}
-      c.fillStyle=opt.color||'#3a5670';c.font='400 '+(opt.size||24)+'px sans-serif';
+      if(opt.bar){c.fillStyle='#b9a2ea';rr(c,95,y+18,4,boxH-36,2);c.fill()}
+      c.fillStyle=opt.color||'#4a3d70';c.font='400 '+(opt.size||24)+'px sans-serif';
       wrap(c,text,95+pad+(opt.bar?12:0),y+pad+24,560-pad*2-(opt.bar?12:0),lh);
       return y+boxH;
     }
 
     var y=50;
-    c.save();c.shadowColor='rgba(63,151,224,.18)';c.shadowBlur=30;c.shadowOffsetY=10;
+    c.save();c.shadowColor='rgba(139,111,212,.18)';c.shadowBlur=30;c.shadowOffsetY=10;
     c.fillStyle='#fff';rr(c,40,y,670,CH-80,36);c.fill();c.restore();
     c.textAlign='center';
-    c.fillStyle='#708da6';c.font='500 24px sans-serif';c.fillText('最像你的历史人物',375,y+75);
-    c.fillStyle='#3f97e0';c.font='600 20px sans-serif';c.fillText('性格匹配 · 趣味参考',375,y+112);
-    var ag=c.createLinearGradient(290,y+170,460,y+340);ag.addColorStop(0,'#8fd0ff');ag.addColorStop(1,'#3f97e0');
+    c.fillStyle='#8779a8';c.font='500 24px sans-serif';c.fillText('最像你的历史人物',375,y+75);
+    c.fillStyle='#8b6fd4';c.font='600 20px sans-serif';c.fillText('性格匹配 · 趣味参考',375,y+112);
+    var ag=c.createLinearGradient(290,y+170,460,y+340);ag.addColorStop(0,'#c3b0ec');ag.addColorStop(1,'#8b6fd4');
     c.fillStyle=ag;c.beginPath();c.arc(375,y+250,88,0,7);c.fill();
     c.fillStyle='#fff';c.font='700 92px "PingFang SC",sans-serif';c.fillText(f.name.charAt(0),375,y+284);
-    c.fillStyle='#1e3a54';c.font='700 48px sans-serif';c.fillText(f.name,375,y+402);
-    c.fillStyle='#708da6';c.font='400 24px sans-serif';c.fillText(f.era+' · '+f.tag,375,y+442);
-    c.fillStyle='#708da6';c.font='400 22px sans-serif';c.fillText('性格契合度',375,y+502);
-    c.fillStyle='#3f97e0';c.font='800 84px sans-serif';c.fillText(r.pct+'%',375,y+590);
-    y+=640;
-    c.strokeStyle='#d7eaff';c.lineWidth=2;c.beginPath();c.moveTo(95,y);c.lineTo(655,y);c.stroke();
+    c.fillStyle='#33265c';c.font='700 48px sans-serif';c.fillText(f.name,375,y+402);
+    c.fillStyle='#8779a8';c.font='400 24px sans-serif';c.fillText(f.era+' · '+f.tag,375,y+442);
+    var briefTxt=BRIEF[f.name]||f.desc;
+    c.font='400 21px sans-serif';
+    var briefLines=measureLines(c,briefTxt,530);
+    var briefH=briefLines*32+22;
+    c.fillStyle='#f1eafc';rr(c,95,y+478,560,briefH,14);c.fill();
+    c.fillStyle='#6a5a94';c.font='400 21px sans-serif';c.textAlign='left';
+    wrap(c,briefTxt,115,y+478+32,520,32);
+    c.textAlign='center';
+    var bump=briefH+14;
+    c.fillStyle='#8779a8';c.font='400 22px sans-serif';c.fillText('性格契合度',375,y+502+bump);
+    c.fillStyle='#8b6fd4';c.font='800 84px sans-serif';c.fillText(r.pct+'%',375,y+590+bump);
+    y+=640+bump;
+    c.strokeStyle='#e5d9f7';c.lineWidth=2;c.beginPath();c.moveTo(95,y);c.lineTo(655,y);c.stroke();
     y+=40;
-    y=panel(y,f.desc,{size:25,lh:40,bg:'#f7fbff'})+24;
-    y=panel(y,'“'+f.quote+'”',{size:24,lh:38,color:'#2b6fa8',bar:true})+30;
+    y=panel(y,f.desc,{size:25,lh:40,bg:'#faf7ff'})+24;
+    y=panel(y,'“'+f.quote+'”',{size:24,lh:38,color:'#6a4fb0',bar:true})+30;
 
-    y=secTitle(y,'01 · 人物简介');y=panel(y,f.bio,{size:24,lh:38,bg:'#f2f9ff'})+28;
-    y=secTitle(y,'02 · 人物自画像');y=panel(y,f.self,{size:24,lh:38,color:'#2b5b85',bar:true})+28;
+    y=secTitle(y,'01 · 人物自画像');y=panel(y,f.self,{size:24,lh:38,color:'#5e4a98',bar:true})+28;
 
-    y=secTitle(y,'03 · 八维能力结构');
-    c.save();c.shadowColor='rgba(63,151,224,.10)';c.shadowBlur=18;c.shadowOffsetY=5;
+    y=secTitle(y,'02 · 八维能力结构');
+    c.save();c.shadowColor='rgba(139,111,212,.10)';c.shadowBlur=18;c.shadowOffsetY=5;
     c.fillStyle='#fff';rr(c,95,y,560,340,18);c.fill();c.restore();
     radarCanvas(c,375,y+160,105,r.u,f.s);
-    c.fillStyle='#3f97e0';c.beginPath();c.arc(255,y+309,7,0,7);c.fill();
-    c.fillStyle='#708da6';c.font='400 19px sans-serif';c.textAlign='left';c.fillText(f.name,268,y+316);
+    c.fillStyle='#8b6fd4';c.beginPath();c.arc(255,y+309,7,0,7);c.fill();
+    c.fillStyle='#8779a8';c.font='400 19px sans-serif';c.textAlign='left';c.fillText(f.name,268,y+316);
     c.fillStyle='#f2a65a';c.beginPath();c.arc(405,y+309,7,0,7);c.fill();
-    c.fillStyle='#708da6';c.fillText('你',418,y+316);
+    c.fillStyle='#8779a8';c.fillText('你',418,y+316);
     y+=354;
     TRAITS.forEach(function(t,i){
       var x=95+(i%2)*285,yy=y+Math.floor(i/2)*42;
-      c.fillStyle='#1e3a54';c.font='500 20px sans-serif';c.textAlign='left';
+      c.fillStyle='#33265c';c.font='500 20px sans-serif';c.textAlign='left';
       c.fillText(TLABEL[t]+'  '+f.s[t]+' / '+r.u[t],x,yy+6);
-      c.fillStyle='#e8f4ff';rr(c,x+112,yy-7,150,12,6);c.fill();
-      c.fillStyle='#6bb6ef';rr(c,x+112,yy-7,Math.max(4,f.s[t]/10*150),12,6);c.fill();
+      c.fillStyle='#f1eafc';rr(c,x+112,yy-7,150,12,6);c.fill();
+      c.fillStyle='#b9a2ea';rr(c,x+112,yy-7,Math.max(4,f.s[t]/10*150),12,6);c.fill();
       c.fillStyle='#f2a65a';rr(c,x+112,yy+9,Math.max(4,r.u[t]/10*150),8,4);c.fill();
     });
     y+=Math.ceil(TRAITS.length/2)*42+28;
 
-    y=secTitle(y,'04 · 你与他的共同底色');
-    y=panel(y,'你们都在「'+r.common.map(function(t){return TLABEL[t]}).join('」「')+'」上得分突出。'+f.name+'把这份特质用在'+f.tag+'的路上，而你，也可以用它来处理眼前那些具体的选择。',{size:24,lh:38,bg:'#f2f9ff'})+28;
+    y=secTitle(y,'03 · 你与他的共同底色');
+    y=panel(y,'你们都在「'+r.common.map(function(t){return TLABEL[t]}).join('」「')+'」上得分突出。'+f.name+'把这份特质用在'+f.tag+'的路上，而你，也可以用它来处理眼前那些具体的选择。',{size:24,lh:38,bg:'#f6f1fd'})+28;
 
-    y=secTitle(y,'05 · 你身上的发光点');
+    y=secTitle(y,'04 · 你身上的发光点');
     var shineItems=[
       ['✦ 核心光芒 · '+TLABEL[r.shineT],SHINE[r.shineT]],
       ['✧ 隐藏天赋 · '+TLABEL[r.hiddenT],HIDDEN[r.hiddenT]],
@@ -503,47 +575,61 @@ $('saveBtn').addEventListener('click',function(){
     ];
     c.font='400 24px sans-serif';
     var shineH=shineItems.reduce(function(sum,it){return sum+34+measureLines(c,it[1],500)*38+16},0)+24;
-    c.fillStyle='#fffaf0';rr(c,95,y,560,shineH,18);c.fill();
-    c.strokeStyle='#ffe6b8';c.lineWidth=2;c.stroke();
+    c.fillStyle='#f6f0ff';rr(c,95,y,560,shineH,18);c.fill();
+    c.strokeStyle='#d9c6f0';c.lineWidth=2;c.stroke();
     var sy=y+30;
     shineItems.forEach(function(it){
-      c.fillStyle='#a9762b';c.font='700 22px sans-serif';c.textAlign='left';c.fillText(it[0],118,sy);
+      c.fillStyle='#8a5fc0';c.font='700 22px sans-serif';c.textAlign='left';c.fillText(it[0],118,sy);
       sy+=34;
-      c.fillStyle='#6d5636';c.font='400 24px sans-serif';sy=wrap(c,it[1],118,sy,500,38)+16;
+      c.fillStyle='#5c4a78';c.font='400 24px sans-serif';sy=wrap(c,it[1],118,sy,500,38)+16;
     });
     y+=shineH+28;
 
     var realText=r.topTraits.slice(0,2).map(function(t){return REAL[t].replace('you','你')}).join('');
 
-    y=secTitle(y,'06 · 现实中的你');y=panel(y,realText,{size:24,lh:38})+28;
+    y=secTitle(y,'05 · 现实中的你');y=panel(y,realText,{size:24,lh:38})+28;
 
-    y=secTitle(y,'07 · 性格盲点与风险提醒');
+    y=secTitle(y,'06 · 性格盲点与风险提醒');
     var riskText=r.low.map(function(t){return '· '+TLABEL[t]+'偏低：'+RISK[t]}).join('\n');
     c.font='400 24px sans-serif';var riskLines=0;riskText.split('\n').forEach(function(ln){riskLines+=measureLines(c,'  '+ln,520)});
     var riskH=riskLines*38+70;
-    c.fillStyle='#fff8f2';rr(c,95,y,560,riskH,18);c.fill();
-    c.strokeStyle='#ffe0c4';c.lineWidth=2;c.stroke();
-    c.fillStyle='#b46a2a';c.font='700 23px sans-serif';c.textAlign='left';c.fillText('这两处值得你留意',118,y+40);
-    c.fillStyle='#7a5b40';c.font='400 24px sans-serif';var ry=y+78;
+    c.fillStyle='#f4eefc';rr(c,95,y,560,riskH,18);c.fill();
+    c.strokeStyle='#dcc9ef';c.lineWidth=2;c.stroke();
+    c.fillStyle='#8a5fc0';c.font='700 23px sans-serif';c.textAlign='left';c.fillText('这两处值得你留意',118,y+40);
+    c.fillStyle='#5c4a78';c.font='400 24px sans-serif';var ry=y+78;
     riskText.split('\n').forEach(function(ln){ry=wrap(c,'  '+ln,112,ry,520,38)+8});
     y+=riskH+34;
 
-    c.textAlign='center';c.fillStyle='#9ab4c9';c.font='400 20px sans-serif';c.fillText('趣味心理测试 · 结果仅供参考',375,y+10);
+    y=secTitle(y,'07 · 你的三句人物台词');
+    var lines=LINES[f.name];
+    c.font='400 24px sans-serif';
+    var linesH=lines.reduce(function(sum,ln){return sum+Math.max(38,measureLines(c,ln,460)*38)+16},0)+24;
+    c.fillStyle='#f6f0ff';rr(c,95,y,560,linesH,18);c.fill();
+    c.strokeStyle='#e0d2f5';c.lineWidth=2;c.stroke();
+    var ly=y+28;
+    lines.forEach(function(ln,i){
+      c.fillStyle='#a78ae6';rr(c,118,ly-2,36,30,8);c.fill();
+      c.fillStyle='#fff';c.font='700 17px sans-serif';c.textAlign='center';c.fillText('0'+(i+1),136,ly+18);
+      c.fillStyle='#4a3d70';c.font='italic 24px sans-serif';c.textAlign='left';
+      ly=wrap(c,'“'+ln+'”',166,ly+18,470,38)+18;
+    });
+    y+=linesH+34;
+
+    c.textAlign='center';c.fillStyle='#a99ac4';c.font='400 20px sans-serif';c.fillText('趣味心理测试 · 结果仅供参考',375,y+10);
 
     var out=document.createElement('canvas');out.width=750;out.height=Math.min(CH,Math.ceil(y+60));
     out.getContext('2d').drawImage(cv,0,0,750,out.height,0,0,750,out.height);
     var fileName='最像我的历史人物_'+f.name+'.png';
-    // 优先用 toBlob + download；移动端若 download 不生效，则展示图片供长按保存
     function showForLongPress(url){
       var ov=document.createElement('div');
-      ov.style.cssText='position:fixed;inset:0;background:rgba(12,28,44,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px';
+      ov.style.cssText='position:fixed;inset:0;background:rgba(20,12,36,.92);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px';
       var tip=document.createElement('div');
       tip.style.cssText='color:#fff;font-size:14px;text-align:center;line-height:1.6;margin-bottom:12px';
-      tip.innerHTML='请<b>长按下方图片</b>，选择「保存到相册」<br><span style="color:#9fc4e4">若已自动下载，可关闭此页</span>';
+      tip.innerHTML='请<b>长按下方图片</b>，选择「保存到相册」<br><span style="color:#cbb8ea">若已自动下载，可关闭此页</span>';
       var img=document.createElement('img');
       img.src=url;img.style.cssText='max-width:100%;max-height:74vh;box-shadow:0 8px 30px rgba(0,0,0,.4)';
       var close=document.createElement('div');
-      close.textContent='关闭';close.style.cssText='margin-top:14px;color:#cfe6ff;font-size:15px;padding:8px 22px;border:1px solid #6bb6ef;border-radius:20px';
+      close.textContent='关闭';close.style.cssText='margin-top:14px;color:#e6d9ff;font-size:15px;padding:8px 22px;border:1px solid #a78ae6;border-radius:20px';
       close.onclick=function(){document.body.removeChild(ov)};
       ov.appendChild(tip);ov.appendChild(img);ov.appendChild(close);
       ov.onclick=function(e){if(e.target===ov)document.body.removeChild(ov)};
@@ -558,12 +644,8 @@ $('saveBtn').addEventListener('click',function(){
         if(!blob){toast('保存失败：无法生成图片');return}
         var url=URL.createObjectURL(blob);
         download(url);
-        // 移动端 Safari/微信等常忽略 download，弹出图片供长按保存
-        if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){
-          showForLongPress(url);
-        }else{
-          toast('结果长图已保存');
-        }
+        if(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent))showForLongPress(url);
+        else toast('结果长图已保存');
       },'image/png');
     }else{
       var url=out.toDataURL('image/png');
